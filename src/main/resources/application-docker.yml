@@ -5,8 +5,9 @@
 spring:
   data:
     mongodb:
-      uri: ${MONGODB_URI:mongodb://root:rootpassword@localhost:27017/rpg_nosql?authSource=admin}
+      uri: ${MONGODB_URI}
       database: ${MONGODB_DATABASE:rpg_nosql}
+      auto-index-creation: true
   autoconfigure:
     exclude:
       # Redis - chưa triển khai
