@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${'Túi đồ: ' + maTaiKhoan + ' | RPG NoSQL Admin'}">Túi đồ</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/><link rel="stylesheet" th:href="@{/css/components.css}"/>
+</head>
+<body class="rpg-admin-body">
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+<div class="main-wrapper" id="mainWrapper">
+    <div th:replace="~{fragments/header :: header}"></div>
+    <main class="main-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/dashboard}"><i class="bi bi-house"></i></a></li>
+                <li class="breadcrumb-item"><a th:href="@{/admin/tuido}">Túi đồ</a></li>
+                <li class="breadcrumb-item active" th:text="${maTaiKhoan}">Tài khoản</li>
+            </ol>
+        </nav>
+        <h2 class="section-title mb-3">
+            <i class="bi bi-bag me-2"></i>Túi đồ:
+            <code th:text="${maTaiKhoan}">-</code>
+        </h2>
+
+        <div th:if="${!dbAvailable}" class="text-center py-5" id="db-not-connected">
+            <i class="bi bi-database-x display-3 text-warning"></i>
+            <h5 class="text-warning mt-3">Chưa kết nối MongoDB</h5>
+            <p class="text-muted">Cần kết nối MongoDB để xem và quản lý túi đồ.</p>
+        </div>
+
+        <div th:if="${dbAvailable and tuiDo == null}" class="text-center py-5" id="not-found">
+            <i class="bi bi-bag-x display-3 text-muted"></i>
+            <h5 class="text-muted mt-3">Không tìm thấy túi đồ</h5>
+            <p class="text-muted">Tài khoản <code th:text="${maTaiKhoan}">-</code> không có túi đồ.</p>
+        </div>
+
+        <div th:if="${dbAvailable and tuiDo != null}">
+            <div class="card mb-3" id="bag-info">
+                <div class="card-header d-flex justify-content-between">
+                    <span>Thông tin túi đồ</span>
+                    <span class="text-muted small"
+                          th:text="'Cập nhật: ' + ${#temporals.format(tuiDo.capNhatLanCuoi, 'dd/MM/yyyy HH:mm')}">-</span>
+                </div>
+                <div class="card-body p-0">
+                    <div th:if="${tuiDo.items == null or tuiDo.items.isEmpty()}" class="text-center py-4" id="empty-bag">
+                        <i class="bi bi-bag display-3 text-muted"></i>
+                        <p class="text-muted mt-2">Túi đồ trống</p>
+                    </div>
+                    <div th:if="${tuiDo.items != null and !tuiDo.items.isEmpty()}" class="table-responsive">
+                        <table class="table table-hover table-rpg mb-0">
+                            <thead>
+                            <tr>
+                                <th>Mã VP</th><th>Tên VP</th><th>Số lượng</th>
+                                <th>Nhân vật</th><th>Đang trang bị</th><th>Ngày nhận</th>
+                                <th>Hành động</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="item : ${tuiDo.items}">
+                                <td><code th:text="${item.maVatPham}">-</code></td>
+                                <td th:text="${item.tenVatPham ?: item.maVatPham}">-</td>
+                                <td th:text="${item.soLuong}">0</td>
+                                <td th:text="${item.tenNhanVat ?: item.maNhanVat ?: '-'}">-</td>
+                                <td>
+                                    <span th:if="${item.dangTrangBi}" class="badge bg-success">Đang trang bị</span>
+                                    <span th:if="${!item.dangTrangBi}" class="badge bg-secondary">Chưa trang bị</span>
+                                </td>
+                                <td th:text="${item.ngayNhan != null ? #temporals.format(item.ngayNhan, 'dd/MM/yyyy') : '-'}">-</td>
+                                <td>
+                                    <button class="btn btn-xs btn-outline-danger" th:disabled="${!dbAvailable}">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+<div th:replace="~{fragments/modal-confirm :: modalConfirm}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

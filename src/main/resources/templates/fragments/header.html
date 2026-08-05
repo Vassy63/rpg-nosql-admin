@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Header Fragment -->
+<header th:fragment="header" class="app-header">
+    <div class="header-left">
+        <!-- Sidebar toggle button -->
+        <button class="btn-sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <!-- Page title -->
+        <div class="header-page-title">
+            <h1 class="page-heading" th:text="${pageTitle}">Trang</h1>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <!-- DB Status indicators -->
+        <div class="db-status-bar d-none d-lg-flex">
+            <span class="db-indicator" title="MongoDB">
+                <i class="bi bi-database"></i>
+                <span class="db-label">MongoDB</span>
+            </span>
+            <span class="db-indicator" title="Redis">
+                <i class="bi bi-lightning-charge"></i>
+                <span class="db-label">Redis</span>
+            </span>
+            <span class="db-indicator" title="Cassandra">
+                <i class="bi bi-table"></i>
+                <span class="db-label">Cassandra</span>
+            </span>
+            <span class="db-indicator" title="Neo4j">
+                <i class="bi bi-diagram-3"></i>
+                <span class="db-label">Neo4j</span>
+            </span>
+        </div>
+
+
+    </div>
+</header>
+
+</body>
+</html>

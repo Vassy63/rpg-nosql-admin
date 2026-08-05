@@ -1,0 +1,111 @@
+/* Reusable Components for RPG NoSQL Admin */
+
+/* Status Badges */
+.status-badge {
+    padding: 0.35em 0.65em;
+    border-radius: 4px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+.status-active { background-color: rgba(16, 185, 129, 0.2); color: var(--rpg-success); border: 1px solid rgba(16, 185, 129, 0.3); }
+.status-inactive { background-color: rgba(245, 158, 11, 0.2); color: var(--rpg-warning); border: 1px solid rgba(245, 158, 11, 0.3); }
+.status-banned { background-color: rgba(239, 68, 68, 0.2); color: var(--rpg-danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+.status-locked { background-color: rgba(100, 116, 139, 0.2); color: #94a3b8; border: 1px solid rgba(100, 116, 139, 0.3); }
+.status-success { background-color: rgba(16, 185, 129, 0.2); color: var(--rpg-success); border: 1px solid rgba(16, 185, 129, 0.3); }
+.status-failed { background-color: rgba(239, 68, 68, 0.2); color: var(--rpg-danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+.status-pending { background-color: rgba(245, 158, 11, 0.2); color: var(--rpg-warning); border: 1px solid rgba(245, 158, 11, 0.3); }
+
+/* Rarity Badges */
+.rarity-common { background-color: #64748b; color: white; }
+.rarity-rare { background-color: #3b82f6; color: white; }
+.rarity-epic { background-color: #a855f7; color: white; }
+.rarity-legendary { background-color: #f59e0b; color: white; }
+
+/* Custom Tables */
+.table-rpg {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.table-rpg th {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: var(--rpg-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--rpg-border);
+}
+.table-rpg td {
+    padding: 1rem 1.25rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--rpg-border);
+    color: var(--rpg-text);
+}
+.table-rpg tbody tr:last-child td { border-bottom: none; }
+
+/* Detail Pages */
+.detail-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--rpg-text-muted);
+    margin-bottom: 0.25rem;
+    display: block;
+}
+.detail-value,
+.detail-label + div {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--rpg-text);
+}
+
+/* Item Card (for card view) */
+.item-card {
+    background-color: rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Stat mini */
+.stat-mini {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--rpg-border);
+    border-radius: 4px;
+    padding: 0.5rem;
+    text-align: center;
+}
+.stat-mini-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--rpg-text-muted);
+}
+.stat-mini-value {
+    display: block;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--rpg-text);
+}
+
+/* Custom Tabs */
+.custom-tabs {
+    border-bottom: 1px solid var(--rpg-border);
+}
+.custom-tabs .nav-link {
+    color: var(--rpg-text-muted);
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+}
+.custom-tabs .nav-link:hover {
+    color: var(--rpg-text);
+    border-color: transparent;
+}
+.custom-tabs .nav-link.active {
+    color: var(--rpg-primary);
+    background-color: transparent;
+    border-bottom: 2px solid var(--rpg-primary);
+}

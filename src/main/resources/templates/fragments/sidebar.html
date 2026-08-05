@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+    <!-- Sidebar Fragment -->
+    <nav id="sidebar" th:fragment="sidebar" class="sidebar">
+        <!-- Logo -->
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="bi bi-controller"></i>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">RPG Admin</span>
+                <span class="brand-subtitle">NoSQL Dashboard</span>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <ul class="sidebar-nav">
+            <li class="nav-section-label">Tổng quan</li>
+
+            <li th:class="${activePage == 'dashboard' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/dashboard}" class="nav-link" id="nav-dashboard">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Tổng quan</span>
+                </a>
+            </li>
+
+            <li class="nav-section-label">Quản lý MongoDB</li>
+
+            <li th:class="${activePage == 'taikhoan' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/taikhoan}" class="nav-link" id="nav-taikhoan">
+                    <i class="bi bi-people"></i>
+                    <span>Tài khoản</span>
+                </a>
+            </li>
+
+            <li th:class="${activePage == 'nhanvat' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/nhanvat}" class="nav-link" id="nav-nhanvat">
+                    <i class="bi bi-person-badge"></i>
+                    <span>Nhân vật</span>
+                </a>
+            </li>
+
+            <li th:class="${activePage == 'classes' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/classes}" class="nav-link" id="nav-classes">
+                    <i class="bi bi-shield-check"></i>
+                    <span>Class Nhân vật</span>
+                </a>
+            </li>
+
+            <li th:class="${activePage == 'vatpham' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/vatpham}" class="nav-link" id="nav-vatpham">
+                    <i class="bi bi-gem"></i>
+                    <span>Vật phẩm</span>
+                </a>
+            </li>
+
+            <li th:class="${activePage == 'tuido' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/tuido}" class="nav-link" id="nav-tuido">
+                    <i class="bi bi-bag"></i>
+                    <span>Túi đồ</span>
+                </a>
+            </li>
+
+            <li th:class="${activePage == 'giaodich' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/giaodich}" class="nav-link" id="nav-giaodich">
+                    <i class="bi bi-arrow-left-right"></i>
+                    <span>Giao dịch</span>
+                </a>
+            </li>
+
+            <li class="nav-section-label">Redis</li>
+
+            <li th:class="${activePage == 'leaderboard' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/leaderboard}" class="nav-link" id="nav-leaderboard">
+                    <i class="bi bi-trophy"></i>
+                    <span>Bảng xếp hạng</span>
+                </a>
+            </li>
+
+            <li th:class="${activePage == 'cache' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/cache/hot-items}" class="nav-link" id="nav-cache">
+                    <i class="bi bi-lightning-charge"></i>
+                    <span>Cache Vật phẩm</span>
+                </a>
+            </li>
+
+            <li class="nav-section-label">Cassandra</li>
+
+            <li th:class="${activePage == 'logs' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/logs}" class="nav-link" id="nav-logs">
+                    <i class="bi bi-journal-text"></i>
+                    <span>Log Hoạt động</span>
+                </a>
+            </li>
+
+            <li class="nav-section-label">Neo4j</li>
+
+            <li th:class="${activePage == 'social' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/social}" class="nav-link" id="nav-social">
+                    <i class="bi bi-diagram-3"></i>
+                    <span>Bạn bè &amp; Guild</span>
+                </a>
+            </li>
+
+            <li th:class="${activePage == 'recommendations' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/recommendations}" class="nav-link" id="nav-recommendations">
+                    <i class="bi bi-stars"></i>
+                    <span>Gợi ý</span>
+                </a>
+            </li>
+
+            <li class="nav-section-label">Hệ thống</li>
+
+            <li th:class="${activePage == 'system-status' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/system-status}" class="nav-link" id="nav-system">
+                    <i class="bi bi-activity"></i>
+                    <span>Trạng thái HT</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Profile at bottom -->
+        <div class="sidebar-footer">
+            <div class="sidebar-profile">
+                <div class="profile-avatar">
+                    <i class="bi bi-person-gear"></i>
+                </div>
+                <div class="profile-info">
+                    <span class="profile-name">Quản trị viên</span>
+                    <span class="profile-role">Admin Panel</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+</body>
+
+</html>

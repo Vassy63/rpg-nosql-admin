@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${pageTitle + ' | RPG NoSQL Admin'}">Nhân vật | RPG NoSQL Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+    <link rel="stylesheet" th:href="@{/css/components.css}"/>
+</head>
+<body class="rpg-admin-body">
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+<div class="main-wrapper" id="mainWrapper">
+    <div th:replace="~{fragments/header :: header}"></div>
+    <main class="main-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/dashboard}"><i class="bi bi-house"></i></a></li>
+                <li class="breadcrumb-item"><a th:href="@{/admin/nhanvat}">Nhân vật</a></li>
+                <li class="breadcrumb-item active" th:text="${pageTitle}">Form</li>
+            </ol>
+        </nav>
+        <h2 class="section-title mb-3" th:text="${pageTitle}">Form</h2>
+        <div th:if="${!dbAvailable}" class="alert alert-warning d-flex align-items-center mb-3">
+            <i class="bi bi-database-x me-2"></i>
+            <div><strong>Chưa kết nối MongoDB</strong> — Không thể lưu dữ liệu.</div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <form th:action="${nhanVat?.maNhanVat != null ? '/admin/nhanvat/' + nhanVat.maNhanVat : '/admin/nhanvat'}"
+                      method="post" id="nhanvat-form" th:object="${nhanVat}">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="maTaiKhoan" class="form-label">Mã tài khoản <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="maTaiKhoan" th:field="*{maTaiKhoan}"
+                                   th:classappend="${#fields.hasErrors('maTaiKhoan') ? ' is-invalid' : ''}"
+                                   placeholder="Mã tài khoản"/>
+                            <div class="invalid-feedback" th:errors="*{maTaiKhoan}">Lỗi</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="tenNhanVat" class="form-label">Tên nhân vật <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="tenNhanVat" th:field="*{tenNhanVat}"
+                                   th:classappend="${#fields.hasErrors('tenNhanVat') ? ' is-invalid' : ''}"
+                                   placeholder="Tên nhân vật"/>
+                            <div class="invalid-feedback" th:errors="*{tenNhanVat}">Lỗi</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="maClass" class="form-label">Class <span class="text-danger">*</span></label>
+                            <select class="form-select" id="maClass" th:field="*{maClass}"
+                                    th:classappend="${#fields.hasErrors('maClass') ? ' is-invalid' : ''}">
+                                <option value="">-- Chọn class --</option>
+                                <option th:each="c : ${classes}" th:value="${c.maClass}" th:text="${c.tenClass}">Class</option>
+                            </select>
+                            <div class="invalid-feedback" th:errors="*{maClass}">Lỗi</div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="level" class="form-label">Level</label>
+                            <input type="number" class="form-control" id="level" th:field="*{level}" min="1"/>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="trangThai" class="form-label">Trạng thái</label>
+                            <select class="form-select" id="trangThai" th:field="*{trangThai}">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-12"><hr class="text-muted"/><h6 class="text-muted">Chỉ số chiến đấu</h6></div>
+                        <div class="col-6 col-md-2"><label for="hp" class="form-label">HP</label>
+                            <input type="number" class="form-control" id="hp" th:field="*{hp}" min="0"/></div>
+                        <div class="col-6 col-md-2"><label for="mana" class="form-label">Mana</label>
+                            <input type="number" class="form-control" id="mana" th:field="*{mana}" min="0"/></div>
+                        <div class="col-6 col-md-2"><label for="attack" class="form-label">Attack</label>
+                            <input type="number" class="form-control" id="attack" th:field="*{attack}" min="0"/></div>
+                        <div class="col-6 col-md-2"><label for="defense" class="form-label">Defense</label>
+                            <input type="number" class="form-control" id="defense" th:field="*{defense}" min="0"/></div>
+                        <div class="col-6 col-md-2"><label for="speed" class="form-label">Speed</label>
+                            <input type="number" class="form-control" id="speed" th:field="*{speed}" min="0"/></div>
+                        <div class="col-12 d-flex gap-2">
+                            <button type="submit" th:disabled="${!dbAvailable}" class="btn btn-primary" id="btn-save">
+                                <i class="bi bi-save me-1"></i> Lưu
+                            </button>
+                            <a th:href="@{/admin/nhanvat}" class="btn btn-outline-secondary">
+                                <i class="bi bi-x me-1"></i> Hủy
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+<div th:replace="~{fragments/modal-confirm :: modalConfirm}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

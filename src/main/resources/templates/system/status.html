@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Trạng thái Hệ thống | RPG NoSQL Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/><link rel="stylesheet" th:href="@{/css/components.css}"/>
+</head>
+<body class="rpg-admin-body">
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+<div class="main-wrapper" id="mainWrapper">
+    <div th:replace="~{fragments/header :: header}"></div>
+    <main class="main-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/dashboard}"><i class="bi bi-house"></i></a></li>
+                <li class="breadcrumb-item active">Trạng thái Hệ thống</li>
+            </ol>
+        </nav>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0"><i class="bi bi-activity me-2"></i>Trạng thái Hệ thống</h2>
+            <a th:href="@{/admin/system-status}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-clockwise me-1"></i> Làm mới
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <!-- App Info -->
+            <div class="col-12 col-lg-4">
+                <div class="card h-100 border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="mb-0"><i class="bi bi-info-circle me-2"></i>Thông tin Ứng dụng</h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush list-group-dark">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span class="text-muted">Profile đang chạy</span>
+                                <strong><span th:class="${status.activeProfile == 'docker' ? 'badge bg-success' : 'badge bg-warning text-dark'}" th:text="${status.activeProfile}">ui</span></strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span class="text-muted">Phiên bản Ứng dụng</span>
+                                <strong th:text="${status.appVersion}">1.0.0</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span class="text-muted">Spring Boot</span>
+                                <strong th:text="${status.springBootVersion}">3.0.0</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span class="text-muted">Java Version</span>
+                                <strong th:text="${status.javaVersion}">21</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span class="text-muted">Uptime (giây)</span>
+                                <strong th:text="${status.uptimeSeconds}">0</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-8">
+                <div class="row g-4">
+                    <!-- MongoDB -->
+                    <div class="col-12 col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0"><i class="bi bi-database text-success me-2"></i>MongoDB</h6>
+                                <span th:class="${status.mongoStatus == 'Connected' ? 'badge bg-success' : 'badge bg-secondary'}" th:text="${status.mongoStatus}">Status</span>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0 small">
+                                    <li class="mb-2"><span class="text-muted d-inline-block" style="width: 80px;">Host:</span> <strong th:text="${status.mongoHost}">-</strong></li>
+                                    <li class="mb-2"><span class="text-muted d-inline-block" style="width: 80px;">Port:</span> <strong th:text="${status.mongoPort}">-</strong></li>
+                                    <li><span class="text-muted d-inline-block" style="width: 80px;">Database:</span> <strong th:text="${status.mongoDatabase}">-</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Redis -->
+                    <div class="col-12 col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0"><i class="bi bi-lightning-charge text-danger me-2"></i>Redis</h6>
+                                <span th:class="${status.redisStatus == 'Connected' ? 'badge bg-success' : 'badge bg-secondary'}" th:text="${status.redisStatus}">Status</span>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0 small">
+                                    <li class="mb-2"><span class="text-muted d-inline-block" style="width: 80px;">Host:</span> <strong th:text="${status.redisHost}">-</strong></li>
+                                    <li><span class="text-muted d-inline-block" style="width: 80px;">Port:</span> <strong th:text="${status.redisPort}">-</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cassandra -->
+                    <div class="col-12 col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0"><i class="bi bi-table text-info me-2"></i>Cassandra</h6>
+                                <span th:class="${status.cassandraStatus == 'Connected' ? 'badge bg-success' : 'badge bg-secondary'}" th:text="${status.cassandraStatus}">Status</span>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0 small">
+                                    <li class="mb-2"><span class="text-muted d-inline-block" style="width: 80px;">Contact:</span> <strong th:text="${status.cassandraContactPoints}">-</strong></li>
+                                    <li class="mb-2"><span class="text-muted d-inline-block" style="width: 80px;">Port:</span> <strong th:text="${status.cassandraPort}">-</strong></li>
+                                    <li><span class="text-muted d-inline-block" style="width: 80px;">Keyspace:</span> <strong th:text="${status.cassandraKeyspace}">-</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Neo4j -->
+                    <div class="col-12 col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0"><i class="bi bi-diagram-3 text-primary me-2"></i>Neo4j</h6>
+                                <span th:class="${status.neo4jStatus == 'Connected' ? 'badge bg-success' : 'badge bg-secondary'}" th:text="${status.neo4jStatus}">Status</span>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0 small">
+                                    <li class="mb-2"><span class="text-muted d-inline-block" style="width: 80px;">Host:</span> <strong th:text="${status.neo4jHost}">-</strong></li>
+                                    <li><span class="text-muted d-inline-block" style="width: 80px;">Port:</span> <strong th:text="${status.neo4jPort}">-</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+[ {
+  "maGiaoDich" : "GD001",
+  "maTaiKhoan" : "TK001",
+  "maVatPham" : "VP001",
+  "loaiGiaoDich" : "purchase",
+  "soLuong" : 1,
+  "soTien" : 5000.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-25T03:30:00.000Z"
+  },
+  "ghiChu" : "Mua Dragon Sword trong shop"
+}, {
+  "maGiaoDich" : "GD002",
+  "maTaiKhoan" : "TK001",
+  "maVatPham" : "VP002",
+  "loaiGiaoDich" : "reward",
+  "soLuong" : 10,
+  "soTien" : 0.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-25T04:00:00.000Z"
+  },
+  "ghiChu" : "Nhận thưởng nhiệm vụ tiêu diệt Goblin King"
+}, {
+  "maGiaoDich" : "GD003",
+  "maTaiKhoan" : "TK002",
+  "maVatPham" : "VP004",
+  "loaiGiaoDich" : "reward",
+  "soLuong" : 1,
+  "soTien" : 0.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-26T02:15:00.000Z"
+  },
+  "ghiChu" : "Rơi vật phẩm từ boss Shadow Wolf"
+}, {
+  "maGiaoDich" : "GD004",
+  "maTaiKhoan" : "TK002",
+  "maVatPham" : "VP014",
+  "loaiGiaoDich" : "reward",
+  "soLuong" : 2,
+  "soTien" : 0.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-26T08:20:00.000Z"
+  },
+  "ghiChu" : "Thưởng nhiệm vụ tốc độ"
+}, {
+  "maGiaoDich" : "GD005",
+  "maTaiKhoan" : "TK004",
+  "maVatPham" : "VP006",
+  "loaiGiaoDich" : "purchase",
+  "soLuong" : 1,
+  "soTien" : 1650.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-25T02:10:00.000Z"
+  },
+  "ghiChu" : "Mua Eagle Longbow"
+}, {
+  "maGiaoDich" : "GD006",
+  "maTaiKhoan" : "TK004",
+  "maVatPham" : "VP007",
+  "loaiGiaoDich" : "reward",
+  "soLuong" : 1,
+  "soTien" : 0.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-25T02:25:00.000Z"
+  },
+  "ghiChu" : "Rơi từ boss Stone Guardian"
+}, {
+  "maGiaoDich" : "GD007",
+  "maTaiKhoan" : "TK004",
+  "maVatPham" : "VP002",
+  "loaiGiaoDich" : "purchase",
+  "soLuong" : 12,
+  "soTien" : 600.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-25T03:00:00.000Z"
+  },
+  "ghiChu" : "Mua Health Potion"
+}, {
+  "maGiaoDich" : "GD008",
+  "maTaiKhoan" : "TK004",
+  "maVatPham" : "VP008",
+  "loaiGiaoDich" : "purchase",
+  "soLuong" : 8,
+  "soTien" : 480.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-25T03:05:00.000Z"
+  },
+  "ghiChu" : "Mua Mana Potion"
+}, {
+  "maGiaoDich" : "GD009",
+  "maTaiKhoan" : "TK005",
+  "maVatPham" : "VP013",
+  "loaiGiaoDich" : "purchase",
+  "soLuong" : 1,
+  "soTien" : 1750.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-25T07:40:00.000Z"
+  },
+  "ghiChu" : "Mua Arcane Wand"
+}, {
+  "maGiaoDich" : "GD010",
+  "maTaiKhoan" : "TK005",
+  "maVatPham" : "VP008",
+  "loaiGiaoDich" : "purchase",
+  "soLuong" : 20,
+  "soTien" : 1200.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-25T08:00:00.000Z"
+  },
+  "ghiChu" : "Mua Mana Potion"
+}, {
+  "maGiaoDich" : "GD011",
+  "maTaiKhoan" : "TK005",
+  "maVatPham" : "VP012",
+  "loaiGiaoDich" : "reward",
+  "soLuong" : 1,
+  "soTien" : 0.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-26T11:30:00.000Z"
+  },
+  "ghiChu" : "Thưởng sự kiện cuối tuần"
+}, {
+  "maGiaoDich" : "GD012",
+  "maTaiKhoan" : "TK006",
+  "maVatPham" : "VP011",
+  "loaiGiaoDich" : "purchase",
+  "soLuong" : 1,
+  "soTien" : 420.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-25T09:10:00.000Z"
+  },
+  "ghiChu" : "Mua Iron Axe"
+}, {
+  "maGiaoDich" : "GD013",
+  "maTaiKhoan" : "TK006",
+  "maVatPham" : "VP009",
+  "loaiGiaoDich" : "reward",
+  "soLuong" : 1,
+  "soTien" : 0.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-26T13:45:00.000Z"
+  },
+  "ghiChu" : "Rơi từ boss Phoenix"
+}, {
+  "maGiaoDich" : "GD014",
+  "maTaiKhoan" : "TK006",
+  "maVatPham" : "VP002",
+  "loaiGiaoDich" : "reward",
+  "soLuong" : 6,
+  "soTien" : 0.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-25T09:30:00.000Z"
+  },
+  "ghiChu" : "Thưởng nhiệm vụ"
+}, {
+  "maGiaoDich" : "GD015",
+  "maTaiKhoan" : "TK006",
+  "maVatPham" : "VP008",
+  "loaiGiaoDich" : "purchase",
+  "soLuong" : 10,
+  "soTien" : 600.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-25T09:35:00.000Z"
+  },
+  "ghiChu" : "Mua Mana Potion"
+}, {
+  "maGiaoDich" : "GD016",
+  "maTaiKhoan" : "TK007",
+  "maVatPham" : "VP010",
+  "loaiGiaoDich" : "trade",
+  "soLuong" : 1,
+  "soTien" : 2600.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-26T15:10:00.000Z"
+  },
+  "ghiChu" : "Trao đổi vật phẩm với TK004"
+}, {
+  "maGiaoDich" : "GD017",
+  "maTaiKhoan" : "TK007",
+  "maVatPham" : "VP014",
+  "loaiGiaoDich" : "purchase",
+  "soLuong" : 3,
+  "soTien" : 2700.0,
+  "donViTien" : "gold",
+  "trangThai" : "success",
+  "thoiGian" : {
+    "$date" : "2026-07-26T15:15:00.000Z"
+  },
+  "ghiChu" : "Mua Elixir of Speed"
+} ]

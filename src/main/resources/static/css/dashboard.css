@@ -1,0 +1,115 @@
+/* Dashboard Stats Cards */
+.stat-card {
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background-color: var(--rpg-panel-bg);
+    border: 1px solid var(--rpg-border);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 4px;
+}
+
+.stat-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--rpg-text-muted);
+}
+
+/* Card Colors */
+.stat-card-blue::after { background-color: var(--rpg-primary); }
+.stat-card-blue .stat-card-icon { background-color: rgba(59, 130, 246, 0.2); color: var(--rpg-primary); }
+
+.stat-card-green::after { background-color: var(--rpg-success); }
+.stat-card-green .stat-card-icon { background-color: rgba(16, 185, 129, 0.2); color: var(--rpg-success); }
+
+.stat-card-yellow::after { background-color: var(--rpg-warning); }
+.stat-card-yellow .stat-card-icon { background-color: rgba(245, 158, 11, 0.2); color: var(--rpg-warning); }
+
+.stat-card-red::after { background-color: var(--rpg-danger); }
+.stat-card-red .stat-card-icon { background-color: rgba(239, 68, 68, 0.2); color: var(--rpg-danger); }
+
+.stat-card-purple::after { background-color: #8b5cf6; }
+.stat-card-purple .stat-card-icon { background-color: rgba(139, 92, 246, 0.2); color: #8b5cf6; }
+
+.stat-card-teal::after { background-color: #14b8a6; }
+.stat-card-teal .stat-card-icon { background-color: rgba(20, 184, 166, 0.2); color: #14b8a6; }
+
+.stat-card-orange::after { background-color: #f97316; }
+.stat-card-orange .stat-card-icon { background-color: rgba(249, 115, 22, 0.2); color: #f97316; }
+
+.stat-card-indigo::after { background-color: #6366f1; }
+.stat-card-indigo .stat-card-icon { background-color: rgba(99, 102, 241, 0.2); color: #6366f1; }
+
+/* DB Status Cards */
+.db-status-card {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.db-status-icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    color: var(--rpg-text-muted);
+}
+
+.db-name {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.db-status-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.badge-connected {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: var(--rpg-success);
+    border: 1px solid var(--rpg-success);
+}
+
+.badge-disconnected {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: var(--rpg-danger);
+    border: 1px solid var(--rpg-danger);
+}

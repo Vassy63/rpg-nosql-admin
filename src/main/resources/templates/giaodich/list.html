@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Giao dịch | RPG NoSQL Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/><link rel="stylesheet" th:href="@{/css/components.css}"/>
+</head>
+<body class="rpg-admin-body">
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+<div class="main-wrapper" id="mainWrapper">
+    <div th:replace="~{fragments/header :: header}"></div>
+    <main class="main-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/dashboard}"><i class="bi bi-house"></i></a></li>
+                <li class="breadcrumb-item active">Giao dịch</li>
+            </ol>
+        </nav>
+        <div th:if="${!dbAvailable}" class="alert alert-warning d-flex align-items-center mb-3">
+            <i class="bi bi-database-x me-2"></i>
+            <div><strong>Chưa kết nối MongoDB</strong> — Dữ liệu không khả dụng.</div>
+        </div>
+        <h2 class="section-title mb-3"><i class="bi bi-arrow-left-right me-2"></i>Danh sách Giao dịch</h2>
+
+        <!-- Search -->
+        <div class="card mb-3">
+            <div class="card-body py-2">
+                <form th:action="@{/admin/giaodich}" method="get" class="row g-2 align-items-end" id="search-form">
+                    <div class="col-12 col-md-3">
+                        <input type="text" class="form-control form-control-sm" name="search"
+                               th:value="${search}" placeholder="Tìm theo mã giao dịch..." id="input-search"/>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <select class="form-select form-select-sm" name="loaiGiaoDich" id="filter-type">
+                            <option value="">Tất cả loại</option>
+                            <option value="purchase" th:selected="${loaiGiaoDich == 'purchase'}">Mua</option>
+                            <option value="sell" th:selected="${loaiGiaoDich == 'sell'}">Bán</option>
+                            <option value="trade" th:selected="${loaiGiaoDich == 'trade'}">Trao đổi</option>
+                            <option value="reward" th:selected="${loaiGiaoDich == 'reward'}">Phần thưởng</option>
+                            <option value="gift" th:selected="${loaiGiaoDich == 'gift'}">Tặng</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <select class="form-select form-select-sm" name="trangThai" id="filter-status">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="success" th:selected="${trangThai == 'success'}">Thành công</option>
+                            <option value="pending" th:selected="${trangThai == 'pending'}">Chờ xử lý</option>
+                            <option value="failed" th:selected="${trangThai == 'failed'}">Thất bại</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <input type="date" class="form-control form-control-sm" name="tuNgay"
+                               th:value="${tuNgay}" id="filter-from-date"/>
+                    </div>
+                    <div class="col-6 col-md-1">
+                        <button type="submit" class="btn btn-sm btn-primary w-100" id="btn-search">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Tổng: <strong th:text="${total}">0</strong> giao dịch</div>
+            <div class="card-body p-0">
+                <div th:if="${giaoDichs == null or giaoDichs.isEmpty()}" class="text-center py-5" id="empty-state">
+                    <i class="bi bi-arrow-left-right display-3 text-muted"></i>
+                    <h5 class="text-muted mt-3">Chưa có dữ liệu giao dịch</h5>
+                    <p class="text-muted small">Kết nối MongoDB để xem lịch sử giao dịch.</p>
+                </div>
+                <div th:if="${giaoDichs != null and !giaoDichs.isEmpty()}" class="table-responsive" id="data-table">
+                    <table class="table table-hover table-rpg mb-0">
+                        <thead>
+                        <tr>
+                            <th>Mã GD</th><th>Tài khoản</th><th>Vật phẩm</th>
+                            <th>Loại</th><th>Số lượng</th><th>Số tiền</th>
+                            <th>Trạng thái</th><th>Thời gian</th><th>Chi tiết</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="gd : ${giaoDichs}" th:id="'row-' + ${gd.maGiaoDich}">
+                            <td><code th:text="${gd.maGiaoDich}">-</code></td>
+                            <td th:text="${gd.tenDangNhap ?: gd.maTaiKhoan}">-</td>
+                            <td th:text="${gd.tenVatPham ?: gd.maVatPham}">-</td>
+                            <td>
+                                <span class="badge bg-info"
+                                      th:text="${gd.loaiGiaoDich == 'purchase' ? 'Mua' :
+                                                gd.loaiGiaoDich == 'sell' ? 'Bán' :
+                                                gd.loaiGiaoDich == 'trade' ? 'Trao đổi' :
+                                                gd.loaiGiaoDich == 'reward' ? 'Phần thưởng' :
+                                                gd.loaiGiaoDich == 'gift' ? 'Tặng' : gd.loaiGiaoDich}">-</span>
+                            </td>
+                            <td th:text="${gd.soLuong}">0</td>
+                            <td th:text="${gd.soTien}">0</td>
+                            <td><span th:class="${'badge status-badge status-' + gd.trangThai}"
+                                      th:text="${gd.trangThai}">-</span></td>
+                            <td th:text="${gd.thoiGian != null ? #temporals.format(gd.thoiGian, 'dd/MM/yyyy HH:mm') : '-'}">-</td>
+                            <td>
+                                <a th:href="@{/admin/giaodich/{id}(id=${gd.maGiaoDich})}"
+                                   class="btn btn-xs btn-outline-info"><i class="bi bi-eye"></i></a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer" th:if="${totalPages > 1}">
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center mb-0">
+                        <li class="page-item" th:classappend="${page <= 0 ? 'disabled' : ''}">
+                            <a class="page-link" th:href="@{/admin/giaodich(page=${page - 1}, size=${size}, search=${search}, maTaiKhoan=${maTaiKhoan}, maVatPham=${maVatPham}, loaiGiaoDich=${loaiGiaoDich}, trangThai=${trangThai}, tuNgay=${tuNgay}, denNgay=${denNgay})}">Trước</a>
+                        </li>
+                        <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}" th:classappend="${page == i ? 'active' : ''}">
+                            <a class="page-link" th:href="@{/admin/giaodich(page=${i}, size=${size}, search=${search}, maTaiKhoan=${maTaiKhoan}, maVatPham=${maVatPham}, loaiGiaoDich=${loaiGiaoDich}, trangThai=${trangThai}, tuNgay=${tuNgay}, denNgay=${denNgay})}" th:text="${i + 1}">1</a>
+                        </li>
+                        <li class="page-item" th:classappend="${page >= totalPages - 1 ? 'disabled' : ''}">
+                            <a class="page-link" th:href="@{/admin/giaodich(page=${page + 1}, size=${size}, search=${search}, maTaiKhoan=${maTaiKhoan}, maVatPham=${maVatPham}, loaiGiaoDich=${loaiGiaoDich}, trangThai=${trangThai}, tuNgay=${tuNgay}, denNgay=${denNgay})}">Sau</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </main>
+</div>
+<div th:replace="~{fragments/modal-confirm :: modalConfirm}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

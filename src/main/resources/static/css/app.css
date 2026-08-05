@@ -1,0 +1,301 @@
+/* Base CSS for RPG NoSQL Admin */
+:root {
+    --rpg-bg: #0f172a;
+    --rpg-panel-bg: #1e293b;
+    --rpg-border: #334155;
+    --rpg-text: #f8fafc;
+    --rpg-text-muted: #94a3b8;
+    --rpg-primary: #3b82f6;
+    --rpg-primary-hover: #2563eb;
+    --rpg-success: #10b981;
+    --rpg-warning: #f59e0b;
+    --rpg-danger: #ef4444;
+    --rpg-info: #0ea5e9;
+    --rpg-sidebar-width: 260px;
+    --rpg-header-height: 64px;
+}
+
+body.rpg-admin-body {
+    background-color: var(--rpg-bg);
+    color: var(--rpg-text);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--rpg-text);
+    font-weight: 600;
+}
+
+.text-muted {
+    color: var(--rpg-text-muted) !important;
+}
+
+/* Layout */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--rpg-sidebar-width);
+    background-color: var(--rpg-panel-bg);
+    border-right: 1px solid var(--rpg-border);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.main-wrapper {
+    margin-left: var(--rpg-sidebar-width);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.3s ease;
+}
+
+.app-header {
+    height: var(--rpg-header-height);
+    background-color: var(--rpg-panel-bg);
+    border-bottom: 1px solid var(--rpg-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 990;
+}
+
+.main-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+/* Sidebar Toggle for Mobile */
+@media (max-width: 991.98px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    .sidebar.show {
+        transform: translateX(0);
+    }
+    .main-wrapper {
+        margin-left: 0;
+    }
+}
+
+/* Sidebar Content */
+.sidebar-brand {
+    height: var(--rpg-header-height);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid var(--rpg-border);
+}
+
+.brand-icon {
+    font-size: 1.75rem;
+    color: var(--rpg-primary);
+    margin-right: 0.75rem;
+}
+
+.brand-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: block;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    font-size: 0.75rem;
+    color: var(--rpg-text-muted);
+    display: block;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 1rem 0;
+    margin: 0;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.nav-section-label {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--rpg-text-muted);
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.nav-item {
+    margin-bottom: 0.125rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.625rem 1.5rem;
+    color: var(--rpg-text-muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.nav-link:hover {
+    color: var(--rpg-text);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.nav-item.active .nav-link {
+    color: var(--rpg-primary);
+    background-color: rgba(59, 130, 246, 0.1);
+    border-left-color: var(--rpg-primary);
+}
+
+.nav-link i {
+    font-size: 1.25rem;
+    margin-right: 0.75rem;
+    width: 1.5rem;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--rpg-border);
+}
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--rpg-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-right: 0.75rem;
+}
+
+.profile-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: block;
+}
+
+.profile-role {
+    font-size: 0.75rem;
+    color: var(--rpg-text-muted);
+    display: block;
+}
+
+/* Header Elements */
+.btn-sidebar-toggle {
+    background: none;
+    border: none;
+    color: var(--rpg-text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    margin-right: 1rem;
+    transition: color 0.2s;
+}
+
+.btn-sidebar-toggle:hover {
+    color: var(--rpg-text);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.page-heading {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.db-status-bar {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.db-indicator {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    color: var(--rpg-text-muted);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.db-indicator i {
+    margin-right: 0.375rem;
+}
+
+/* Overrides */
+.card {
+    background-color: var(--rpg-panel-bg);
+    border: 1px solid var(--rpg-border);
+    border-radius: 0.5rem;
+    color: var(--rpg-text);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--rpg-border);
+    padding: 1rem 1.25rem;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--rpg-text);
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.02);
+    --bs-table-striped-color: var(--rpg-text);
+    --bs-table-active-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-active-color: var(--rpg-text);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-hover-color: var(--rpg-text);
+    color: var(--bs-table-color);
+    vertical-align: middle;
+}
+
+.table-hover > tbody > tr:hover > * {
+    --bs-table-accent-bg: var(--bs-table-hover-bg);
+    color: var(--bs-table-hover-color);
+}
+
+.form-control, .form-select {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--rpg-border);
+    color: var(--rpg-text);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-color: var(--rpg-primary);
+    color: var(--rpg-text);
+    box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
+}
+
+.form-control::placeholder {
+    color: var(--rpg-text-muted);
+}

@@ -1,0 +1,47 @@
+spring:
+  profiles:
+    active: ui
+  application:
+    name: rpg-nosql-admin
+  messages:
+    encoding: UTF-8
+    basename: messages
+  thymeleaf:
+    encoding: UTF-8
+    mode: HTML
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+  web:
+    locale: vi_VN
+    locale-resolver: fixed
+  mvc:
+    format:
+      date: dd/MM/yyyy
+      date-time: dd/MM/yyyy HH:mm:ss
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  error:
+    whitelabel:
+      enabled: false
+    path: /error
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.nosql.rpgadmin: INFO
+    org.springframework: WARN

@@ -1,0 +1,39 @@
+# Profile Docker - Giai đoạn 2: CHỈ kết nối MongoDB
+# Redis, Cassandra, Neo4j chưa triển khai trong giai đoạn này.
+# Cấu hình được đọc từ environment variable
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://root:rootpassword@localhost:27017/rpg_nosql?authSource=admin}
+      database: ${MONGODB_DATABASE:rpg_nosql}
+  autoconfigure:
+    exclude:
+      # Redis - chưa triển khai
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+      # Cassandra - chưa triển khai
+      - org.springframework.boot.autoconfigure.cassandra.CassandraAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.cassandra.CassandraDataAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.cassandra.CassandraRepositoriesAutoConfiguration
+      # Neo4j - chưa triển khai
+      - org.springframework.boot.autoconfigure.neo4j.Neo4jAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.neo4j.Neo4jDataAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.neo4j.Neo4jRepositoriesAutoConfiguration
+
+app:
+  mode: docker
+  database:
+    mongodb:
+      enabled: true
+    redis:
+      enabled: false
+    cassandra:
+      enabled: false
+    neo4j:
+      enabled: false
+
+logging:
+  level:
+    com.nosql.rpgadmin: DEBUG
+    org.springframework.data.mongodb: INFO

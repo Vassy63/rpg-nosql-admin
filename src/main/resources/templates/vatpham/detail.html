@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Chi tiết Vật phẩm | RPG NoSQL Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/><link rel="stylesheet" th:href="@{/css/components.css}"/>
+</head>
+<body class="rpg-admin-body">
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+<div class="main-wrapper" id="mainWrapper">
+    <div th:replace="~{fragments/header :: header}"></div>
+    <main class="main-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/dashboard}"><i class="bi bi-house"></i></a></li>
+                <li class="breadcrumb-item"><a th:href="@{/admin/vatpham}">Vật phẩm</a></li>
+                <li class="breadcrumb-item active" th:text="${vatPham?.maVatPham}">Chi tiết</li>
+            </ol>
+        </nav>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="section-title mb-0"><i class="bi bi-gem me-2"></i>Chi tiết Vật phẩm</h2>
+            <div class="d-flex gap-2">
+                <a th:href="@{/admin/vatpham/{id}/edit(id=${vatPham?.maVatPham})}"
+                   th:class="${dbAvailable ? 'btn btn-warning' : 'btn btn-warning disabled'}">
+                    <i class="bi bi-pencil me-1"></i> Sửa</a>
+                <a th:href="@{/admin/vatpham}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Quay lại</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-6"><label class="detail-label">Mã vật phẩm</label>
+                        <div><code th:text="${vatPham?.maVatPham}">-</code></div></div>
+                    <div class="col-6"><label class="detail-label">Tên vật phẩm</label>
+                        <div th:text="${vatPham?.tenVatPham}">-</div></div>
+                    <div class="col-6"><label class="detail-label">Loại</label>
+                        <div th:text="${vatPham?.loai}">-</div></div>
+                    <div class="col-6"><label class="detail-label">Độ hiếm</label>
+                        <div><span th:class="${'badge rarity-' + vatPham?.doHiem?.toLowerCase()}"
+                                   th:text="${vatPham?.doHiem}">-</span></div></div>
+                    <div class="col-6"><label class="detail-label">Giá bán</label>
+                        <div th:text="${vatPham?.giaBan}">-</div></div>
+                    <div class="col-6"><label class="detail-label">Tỉ lệ rơi</label>
+                        <div th:text="${vatPham?.tiLeRoi != null ? (vatPham.tiLeRoi * 100) + '%' : '-'}">-</div></div>
+                    <div class="col-6"><label class="detail-label">Level yêu cầu</label>
+                        <div th:text="${vatPham?.levelYeuCau}">-</div></div>
+                    <div class="col-6"><label class="detail-label">Trạng thái</label>
+                        <div><span th:class="${'badge status-badge status-' + vatPham?.trangThai}"
+                                   th:text="${vatPham?.trangThai}">-</span></div></div>
+                    <div class="col-12"><hr/><h6 class="text-muted">Chỉ số</h6></div>
+                    <div class="col-4 col-md-2"><label class="detail-label">Attack</label>
+                        <div th:text="${vatPham?.attack != null ? vatPham.attack : '-'}">-</div></div>
+                    <div class="col-4 col-md-2"><label class="detail-label">Defense</label>
+                        <div th:text="${vatPham?.defense != null ? vatPham.defense : '-'}">-</div></div>
+                    <div class="col-4 col-md-2"><label class="detail-label">Mana</label>
+                        <div th:text="${vatPham?.mana != null ? vatPham.mana : '-'}">-</div></div>
+                    <div class="col-4 col-md-2"><label class="detail-label">Heal HP</label>
+                        <div th:text="${vatPham?.healHp != null ? vatPham.healHp : '-'}">-</div></div>
+                    <div class="col-4 col-md-2"><label class="detail-label">Critical Rate</label>
+                        <div th:text="${vatPham?.criticalRate != null ? vatPham.criticalRate : '-'}">-</div></div>
+                    <div class="col-12"><label class="detail-label">Class sử dụng</label>
+                        <div>
+                            <span th:if="${vatPham?.classSuDung == null or vatPham.classSuDung.isEmpty()}"
+                                  class="text-muted">Tất cả</span>
+                            <span th:each="c : ${vatPham?.classSuDung}"
+                                  class="badge bg-secondary me-1" th:text="${c}">Class</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<div th:replace="~{fragments/modal-confirm :: modalConfirm}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Flash alerts fragment -->
+<div th:fragment="alerts">
+    <div th:if="${successMsg}" class="alert alert-success alert-dismissible fade show" role="alert" id="alert-success">
+        <i class="bi bi-check-circle me-2"></i>
+        <span th:text="${successMsg}">Thành công</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <div th:if="${errorMsg}" class="alert alert-danger alert-dismissible fade show" role="alert" id="alert-error">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        <span th:text="${errorMsg}">Lỗi</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <div th:if="${warnMsg}" class="alert alert-warning alert-dismissible fade show" role="alert" id="alert-warn">
+        <i class="bi bi-info-circle me-2"></i>
+        <span th:text="${warnMsg}">Cảnh báo</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+</div>
+
+<!-- DB unavailable warning -->
+<div th:fragment="dbWarning(message)">
+    <div class="alert alert-warning d-flex align-items-center" role="alert" id="db-warning">
+        <i class="bi bi-database-x me-3 fs-5"></i>
+        <div>
+            <strong>Chưa kết nối cơ sở dữ liệu</strong>
+            <div class="small" th:text="${message}">Chưa kết nối MongoDB. Các thao tác ghi bị vô hiệu hóa.</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

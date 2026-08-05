@@ -1,0 +1,68 @@
+package com.nosql.rpgadmin.service.database;
+
+import com.nosql.rpgadmin.dto.DashboardDto;
+import com.nosql.rpgadmin.repository.mongodb.GiaoDichVatPhamRepository;
+import com.nosql.rpgadmin.repository.mongodb.VatPhamRepository;
+import com.nosql.rpgadmin.service.port.DatabaseHealthService;
+import lombok.extern.slf4j.Slf4j;
+import org.bson.Document;
+import org.springframework.context.annotation.Profile;
+import org.springframework.core.env.Environment;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.stereotype.Service;
+
+/**
+ * Implementation cho profile Docker.
+ * MongoDB: kết nối thật và ping để kiểm tra.
+ * Redis, Cassandra, Neo4j: Not configured trong giai đoạn này.
+ * Không hiển thị password hay URI có credential.
+ */
+@Slf4j
+@Service
+@Profile("docker")
+public class DatabaseHealthServiceDocker implements DatabaseHealthService {
+
+    private final MongoTemplate mongoTemplate;
+    private final VatPhamRepository vatPhamRepository;
+    private final GiaoDichVatPhamRepository giaoDichVatPhamRepository;
+    private final Environment environment;
+
+    public DatabaseHealthServiceDocker(MongoTemplate mongoTemplate,
+                                       VatPhamRepository vatPhamRepository,
+                                       GiaoDichVatPhamRepository giaoDichVatPhamRepository,
+                                       Environment environment) {
+        this.mongoTemplate = mongoTemplate;
+        this.vatPhamRepository = vatPhamRepository;
+        this.giaoDichVatPhamRepository = giaoDichVatPhamRepository;
+        this.environment = environment;
+    }
+
+    @Override
+    public String getMongoStatus() {
+        try {
+            Document result = mongoTemplate.getDb().runCommand(new Document("ping", 1));
+            if (result.getDouble("ok") == 1.0) {
+                return "Connected";
+            }
+            return "Disconnected";
+        } catch (Exception e) {
+            log.warn("MongoDB ping failed: {}", e.getMessage());
+            return "Disconnected";
+        }
+    }
+
+    @Override
+    public String getRedisStatus() {
+        return "Not configured";
+    }
+
+    @Override
+    public String getCassandraStatus() {
+        return "Not configured";
+    }
+
+    @Override
+    public String getNeo4jStatus() {
+        return "Not configured";
+    }
+}

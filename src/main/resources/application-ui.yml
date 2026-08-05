@@ -1,0 +1,36 @@
+# Profile UI - Chỉ dùng để kiểm tra giao diện, không kết nối database
+# Không khởi tạo MongoDB, Redis, Cassandra, Neo4j
+# Không tự thử kết nối localhost:27017, 6379, 9042, 7687
+
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.mongo.MongoDataAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.mongo.MongoRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.cassandra.CassandraAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.cassandra.CassandraDataAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.cassandra.CassandraRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.neo4j.Neo4jAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.neo4j.Neo4jDataAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.neo4j.Neo4jRepositoriesAutoConfiguration
+
+app:
+  mode: ui
+  database:
+    mongodb:
+      enabled: false
+    redis:
+      enabled: false
+    cassandra:
+      enabled: false
+    neo4j:
+      enabled: false
+
+logging:
+  level:
+    com.nosql.rpgadmin: DEBUG
+    org.springframework.data: OFF
+    org.mongodb: OFF

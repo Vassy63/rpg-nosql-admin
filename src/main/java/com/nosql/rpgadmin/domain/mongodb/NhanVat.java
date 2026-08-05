@@ -1,0 +1,36 @@
+package com.nosql.rpgadmin.domain.mongodb;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.List;
+
+/**
+ * Domain model cho collection nhanvat trong MongoDB.
+ */
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class NhanVat {
+
+    private String id;
+    private String maNhanVat;
+    private String maTaiKhoan;
+    private String tenNhanVat;
+    private String maClass;
+    private Integer level;
+    private Long exp;
+    private Integer hp;
+    private Integer mana;
+    private Integer attack;
+    private Integer defense;
+    private Integer speed;
+    private String kieuToc;
+    private String mauToc;
+    private String trangPhuc;
+    private List<String> skills;
+    private String trangThai; // active | inactive
+}
