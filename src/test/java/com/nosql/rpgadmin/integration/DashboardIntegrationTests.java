@@ -10,19 +10,29 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.testcontainers.containers.MongoDBContainer;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Testcontainers
 @SpringBootTest
 @ActiveProfiles("docker")
-@TestPropertySource(properties = {
-    "spring.data.mongodb.uri=mongodb://root:rootpassword@localhost:27018/rpg_nosql_test?authSource=admin"
-})
 public class DashboardIntegrationTests {
+
+    @Container
+    static MongoDBContainer mongoDBContainer = new MongoDBContainer("mongo:6.0");
+
+    @DynamicPropertySource
+    static void setProperties(DynamicPropertyRegistry registry) {
+        registry.add("spring.data.mongodb.uri", mongoDBContainer::getReplicaSetUrl);
+        registry.add("spring.data.mongodb.database", () -> "rpg_nosql_test");
+    }
 
     @Autowired
     private DashboardService dashboardService;
@@ -32,9 +42,9 @@ public class DashboardIntegrationTests {
 
     @BeforeEach
     public void setup() {
-        // Xóa data cũ
-        mongoTemplate.dropCollection("vatpham");
-        mongoTemplate.dropCollection("giaodichvatpham");
+        // Đảm bảo test độc lập, không giữ lại rác của test case khác
+        mongoTemplate.getCollection("vatpham").deleteMany(new Document());
+        mongoTemplate.getCollection("giaodichvatpham").deleteMany(new Document());
 
         // Insert test data vatpham
         mongoTemplate.insert(new Document("_id", "VP001").append("maVatPham", "VP001").append("tenVatPham", "Kiếm Sắt").append("doHiem", "Common"), "vatpham");
@@ -43,11 +53,11 @@ public class DashboardIntegrationTests {
 
         // Insert test data giaodichvatpham
         // VP001 xuất hiện 2 lần, tổng số lượng = 5
-        mongoTemplate.insert(new Document("maGiaoDich", "GD01").append("maVatPham", "VP001").append("soLuong", 2).append("loaiGiaoDich", "Mua"), "giaodichvatpham");
-        mongoTemplate.insert(new Document("maGiaoDich", "GD02").append("maVatPham", "VP001").append("soLuong", 3).append("loaiGiaoDich", "Bán"), "giaodichvatpham");
+        mongoTemplate.insert(new Document("maGiaoDich", "GD01").append("maVatPham", "VP001").append("soLuong", 2).append("loaiGiaoDich", "purchase"), "giaodichvatpham");
+        mongoTemplate.insert(new Document("maGiaoDich", "GD02").append("maVatPham", "VP001").append("soLuong", 3).append("loaiGiaoDich", "sell"), "giaodichvatpham");
         
         // VP002 xuất hiện 1 lần, tổng số lượng = 1
-        mongoTemplate.insert(new Document("maGiaoDich", "GD03").append("maVatPham", "VP002").append("soLuong", 1).append("loaiGiaoDich", "Mua"), "giaodichvatpham");
+        mongoTemplate.insert(new Document("maGiaoDich", "GD03").append("maVatPham", "VP002").append("soLuong", 1).append("loaiGiaoDich", "trade"), "giaodichvatpham");
     }
 
     @Test
@@ -65,6 +75,12 @@ public class DashboardIntegrationTests {
         assertNotNull(result.getItemRarityChart());
         assertTrue(result.getItemRarityChart().getLabels().contains("Common"));
         
+        // Phân bố loại giao dịch:
+        assertNotNull(result.getTransactionTypeChart());
+        int purchaseIndex = result.getTransactionTypeChart().getLabels().indexOf("purchase");
+        assertTrue(purchaseIndex >= 0);
+        assertEquals(1L, result.getTransactionTypeChart().getData().get(purchaseIndex));
+
         // Top Items (VP001 > VP002)
         List<PopularItemDto> topItems = result.getTopItems();
         assertFalse(topItems.isEmpty());

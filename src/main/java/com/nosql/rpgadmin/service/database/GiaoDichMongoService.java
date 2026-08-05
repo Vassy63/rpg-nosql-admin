@@ -53,6 +53,9 @@ public class GiaoDichMongoService implements GiaoDichService {
 
             List<GiaoDichVatPham> result = mongoTemplate.find(query, GiaoDichVatPham.class);
             return result.stream().map(this::toDto).collect(Collectors.toList());
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database tìm kiếm giao dịch", e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database tìm giao dịch", e);
         } catch (Exception e) {
             log.error("Lỗi tìm kiếm giao dịch", e);
             return Collections.emptyList();
@@ -63,6 +66,9 @@ public class GiaoDichMongoService implements GiaoDichService {
     public Optional<GiaoDichVatPhamDto> findByMaGiaoDich(String maGiaoDich) {
         try {
             return giaoDichRepository.findByMaGiaoDich(maGiaoDich).map(this::toDto);
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database tìm giao dịch theo mã: {}", maGiaoDich, e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database tìm giao dịch theo mã", e);
         } catch (Exception e) {
             log.error("Lỗi tìm giao dịch theo mã: {}", maGiaoDich, e);
             return Optional.empty();
@@ -73,6 +79,9 @@ public class GiaoDichMongoService implements GiaoDichService {
     public long count() {
         try {
             return giaoDichRepository.count();
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database đếm giao dịch", e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database đếm giao dịch", e);
         } catch (Exception e) {
             log.error("Lỗi đếm giao dịch", e);
             return 0L;
@@ -86,6 +95,9 @@ public class GiaoDichMongoService implements GiaoDichService {
         try {
             Query query = buildQuery(search, maTaiKhoan, maVatPham, loaiGiaoDich, trangThai, tuNgay, denNgay);
             return mongoTemplate.count(query, GiaoDichVatPham.class);
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database đếm giao dịch với filter", e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database đếm filter", e);
         } catch (Exception e) {
             log.error("Lỗi đếm giao dịch với filter", e);
             return 0L;
@@ -110,6 +122,9 @@ public class GiaoDichMongoService implements GiaoDichService {
                 result.put(loai, giaoDichRepository.countByLoaiGiaoDich(loai));
             }
             return result;
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database đếm theo loại giao dịch", e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database đếm loại giao dịch", e);
         } catch (Exception e) {
             log.error("Lỗi đếm theo loại giao dịch", e);
             return Collections.emptyMap();
@@ -162,6 +177,9 @@ public class GiaoDichMongoService implements GiaoDichService {
                 return new com.nosql.rpgadmin.dto.PopularItemDto(maVatPham, tenVatPham, soLan, tongSL);
             }).collect(Collectors.toList());
 
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database lấy top vật phẩm phổ biến", e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database lấy top vật phẩm", e);
         } catch (Exception e) {
             log.error("Lỗi lấy top vật phẩm phổ biến", e);
             return Collections.emptyList();
@@ -179,7 +197,8 @@ public class GiaoDichMongoService implements GiaoDichService {
         List<Criteria> criteriaList = new ArrayList<>();
 
         if (search != null && !search.isBlank()) {
-            criteriaList.add(Criteria.where("maGiaoDich").regex(search, "i"));
+            String safeSearch = java.util.regex.Pattern.quote(search.trim());
+            criteriaList.add(Criteria.where("maGiaoDich").regex(safeSearch, "i"));
         }
         if (maTaiKhoan != null && !maTaiKhoan.isBlank()) {
             criteriaList.add(Criteria.where("maTaiKhoan").is(maTaiKhoan));
@@ -199,7 +218,7 @@ public class GiaoDichMongoService implements GiaoDichService {
                 timeCriteria = timeCriteria.gte(tuNgay.atStartOfDay().toInstant(ZoneOffset.UTC));
             }
             if (denNgay != null) {
-                timeCriteria = timeCriteria.lte(denNgay.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC));
+                timeCriteria = timeCriteria.lt(denNgay.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC));
             }
             criteriaList.add(timeCriteria);
         }

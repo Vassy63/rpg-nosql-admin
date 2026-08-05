@@ -27,7 +27,7 @@ public class VatPham {
     @Id
     private String id;
 
-    @Indexed(unique = true)
+    @Indexed(unique = true, name = "uk_vatpham_maVatPham")
     private String maVatPham;
 
     @NotBlank(message = "Tên vật phẩm không được để trống")

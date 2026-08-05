@@ -44,8 +44,11 @@ public class VatPhamMongoService implements VatPhamService {
 
             List<VatPham> result = mongoTemplate.find(query, VatPham.class);
             return result.stream().map(this::toDto).collect(Collectors.toList());
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database khi tìm kiếm vật phẩm", e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database khi tìm kiếm", e);
         } catch (Exception e) {
-            log.error("Lỗi tìm kiếm vật phẩm", e);
+            log.error("Lỗi hệ thống khi tìm kiếm vật phẩm", e);
             return Collections.emptyList();
         }
     }
@@ -55,6 +58,9 @@ public class VatPhamMongoService implements VatPhamService {
         try {
             return vatPhamRepository.findAll(Sort.by("maVatPham"))
                     .stream().map(this::toDto).collect(Collectors.toList());
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database lấy toàn bộ vật phẩm", e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database lấy toàn bộ", e);
         } catch (Exception e) {
             log.error("Lỗi lấy toàn bộ vật phẩm", e);
             return Collections.emptyList();
@@ -65,6 +71,9 @@ public class VatPhamMongoService implements VatPhamService {
     public Optional<VatPhamDto> findByMaVatPham(String maVatPham) {
         try {
             return vatPhamRepository.findByMaVatPham(maVatPham).map(this::toDto);
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database tìm vật phẩm theo mã: {}", maVatPham, e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database tìm theo mã", e);
         } catch (Exception e) {
             log.error("Lỗi tìm vật phẩm theo mã: {}", maVatPham, e);
             return Optional.empty();
@@ -75,6 +84,9 @@ public class VatPhamMongoService implements VatPhamService {
     public long count() {
         try {
             return vatPhamRepository.count();
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database đếm vật phẩm", e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database đếm vật phẩm", e);
         } catch (Exception e) {
             log.error("Lỗi đếm vật phẩm", e);
             return 0L;
@@ -102,6 +114,9 @@ public class VatPhamMongoService implements VatPhamService {
             VatPham entity = toEntity(dto);
             VatPham saved = vatPhamRepository.save(entity);
             return Optional.of(toDto(saved));
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database khi lưu vật phẩm", e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database khi lưu vật phẩm", e);
         } catch (Exception e) {
             log.error("Lỗi lưu vật phẩm", e);
             return Optional.empty();
@@ -132,6 +147,9 @@ public class VatPhamMongoService implements VatPhamService {
 
             VatPham saved = vatPhamRepository.save(entity);
             return Optional.of(toDto(saved));
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database cập nhật vật phẩm: {}", maVatPham, e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database cập nhật vật phẩm", e);
         } catch (Exception e) {
             log.error("Lỗi cập nhật vật phẩm: {}", maVatPham, e);
             return Optional.empty();
@@ -157,6 +175,9 @@ public class VatPhamMongoService implements VatPhamService {
             entity.setTrangThai(newStatus);
             VatPham saved = vatPhamRepository.save(entity);
             return Optional.of(toDto(saved));
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database đổi trạng thái vật phẩm: {}", maVatPham, e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database đổi trạng thái", e);
         } catch (Exception e) {
             log.error("Lỗi đổi trạng thái vật phẩm: {}", maVatPham, e);
             return Optional.empty();
@@ -167,6 +188,8 @@ public class VatPhamMongoService implements VatPhamService {
     public boolean existsByMaVatPham(String maVatPham) {
         try {
             return vatPhamRepository.existsByMaVatPham(maVatPham);
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database tồn tại vật phẩm", e);
         } catch (Exception e) {
             return false;
         }
@@ -190,6 +213,9 @@ public class VatPhamMongoService implements VatPhamService {
                 result.put(doHiem, vatPhamRepository.countByDoHiem(doHiem));
             }
             return result;
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database đếm theo độ hiếm", e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database đếm độ hiếm", e);
         } catch (Exception e) {
             log.error("Lỗi đếm theo độ hiếm", e);
             return Collections.emptyMap();
@@ -201,6 +227,9 @@ public class VatPhamMongoService implements VatPhamService {
         try {
             Query query = buildQuery(search, loai, doHiem, maClass, trangThai);
             return mongoTemplate.count(query, VatPham.class);
+        } catch (org.springframework.dao.DataAccessException | com.mongodb.MongoException e) {
+            log.error("Lỗi database đếm với filter", e);
+            throw new com.nosql.rpgadmin.exception.DatabaseAccessException("Lỗi kết nối database đếm filter", e);
         } catch (Exception e) {
             log.error("Lỗi đếm với filter", e);
             return 0L;
@@ -215,9 +244,10 @@ public class VatPhamMongoService implements VatPhamService {
         List<Criteria> criteriaList = new ArrayList<>();
 
         if (search != null && !search.isBlank()) {
+            String safeSearch = java.util.regex.Pattern.quote(search.trim());
             criteriaList.add(new Criteria().orOperator(
-                    Criteria.where("maVatPham").regex(search, "i"),
-                    Criteria.where("tenVatPham").regex(search, "i")
+                    Criteria.where("maVatPham").regex(safeSearch, "i"),
+                    Criteria.where("tenVatPham").regex(safeSearch, "i")
             ));
         }
         if (loai != null && !loai.isBlank()) {

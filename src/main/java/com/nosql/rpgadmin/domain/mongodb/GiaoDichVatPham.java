@@ -32,7 +32,7 @@ public class GiaoDichVatPham {
     @Id
     private String id;
 
-    @Indexed(unique = true)
+    @Indexed(unique = true, name = "uk_giaodich_maGiaoDich")
     private String maGiaoDich;
 
     @Indexed
