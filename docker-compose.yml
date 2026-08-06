@@ -12,6 +12,7 @@ services:
       - mongodb_data:/data/db
       # Mount thư mục JSON (read-only) để mongoimport truy cập
       - ./data/mongodb/person2:/imports/person2:ro
+      - ./data/mongodb/person1:/imports/person1:ro
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 10s

@@ -1,0 +1,213 @@
+[
+  {
+    "maNhanVat": "NV001",
+    "maTaiKhoan": "TK001",
+    "tenNhanVat": "Arthas",
+    "maClass": "CLS001",
+    "level": 35,
+    "exp": 18500,
+    "hp": 2500,
+    "mana": 500,
+    "attack": 420,
+    "defense": 300,
+    "speed": 90,
+    "kieuToc": "Toc ngan",
+    "mauToc": "Den",
+    "trangPhuc": "Iron Armor",
+    "skills": [
+      "Slash",
+      "Shield Block"
+    ],
+    "trangThai": "active"
+  },
+  {
+    "maNhanVat": "NV002",
+    "maTaiKhoan": "TK001",
+    "tenNhanVat": "Luna",
+    "maClass": "CLS002",
+    "level": 28,
+    "exp": 12600,
+    "hp": 1500,
+    "mana": 2200,
+    "attack": 350,
+    "defense": 180,
+    "speed": 100,
+    "kieuToc": "Toc dai",
+    "mauToc": "Trang",
+    "trangPhuc": "Mage Robe",
+    "skills": [
+      "Fireball",
+      "Ice Shield"
+    ],
+    "trangThai": "active"
+  },
+  {
+    "maNhanVat": "NV003",
+    "maTaiKhoan": "TK002",
+    "tenNhanVat": "Kael",
+    "maClass": "CLS003",
+    "level": 42,
+    "exp": 26000,
+    "hp": 1800,
+    "mana": 850,
+    "attack": 520,
+    "defense": 210,
+    "speed": 145,
+    "kieuToc": "Toc ngan",
+    "mauToc": "Xam",
+    "trangPhuc": "Shadow Suit",
+    "skills": [
+      "Backstab",
+      "Dash"
+    ],
+    "trangThai": "active"
+  },
+  {
+    "maNhanVat": "NV004",
+    "maTaiKhoan": "TK003",
+    "tenNhanVat": "Ignis",
+    "maClass": "CLS002",
+    "level": 31,
+    "exp": 15500,
+    "hp": 1400,
+    "mana": 2400,
+    "attack": 390,
+    "defense": 160,
+    "speed": 95,
+    "kieuToc": "Toc dai",
+    "mauToc": "Do",
+    "trangPhuc": "Flame Robe",
+    "skills": [
+      "Fireball",
+      "Meteor"
+    ],
+    "trangThai": "inactive"
+  },
+  {
+    "maNhanVat": "NV005",
+    "maTaiKhoan": "TK002",
+    "tenNhanVat": "Raven",
+    "maClass": "CLS001",
+    "level": 18,
+    "exp": 6200,
+    "hp": 1650,
+    "mana": 420,
+    "attack": 260,
+    "defense": 220,
+    "speed": 88,
+    "kieuToc": "Toc ngan",
+    "mauToc": "Nau",
+    "trangPhuc": "Steel Armor",
+    "skills": [
+      "Slash",
+      "Berserk"
+    ],
+    "trangThai": "active"
+  },
+  {
+    "maNhanVat": "NV006",
+    "maTaiKhoan": "TK004",
+    "tenNhanVat": "Sylvara",
+    "maClass": "CLS004",
+    "level": 22,
+    "exp": 8900,
+    "hp": 1420,
+    "mana": 780,
+    "attack": 330,
+    "defense": 160,
+    "speed": 138,
+    "kieuToc": "Toc dai",
+    "mauToc": "Bac",
+    "trangPhuc": "Forest Cloak",
+    "skills": [
+      "Power Shot",
+      "Eagle Eye"
+    ],
+    "trangThai": "active"
+  },
+  {
+    "maNhanVat": "NV007",
+    "maTaiKhoan": "TK004",
+    "tenNhanVat": "Aurelion",
+    "maClass": "CLS005",
+    "level": 25,
+    "exp": 10800,
+    "hp": 2150,
+    "mana": 1250,
+    "attack": 300,
+    "defense": 360,
+    "speed": 82,
+    "kieuToc": "Toc ngan",
+    "mauToc": "Vang",
+    "trangPhuc": "Holy Plate",
+    "skills": [
+      "Holy Strike",
+      "Divine Shield",
+      "Heal"
+    ],
+    "trangThai": "active"
+  },
+  {
+    "maNhanVat": "NV008",
+    "maTaiKhoan": "TK005",
+    "tenNhanVat": "Morrigan",
+    "maClass": "CLS002",
+    "level": 30,
+    "exp": 14800,
+    "hp": 1350,
+    "mana": 2450,
+    "attack": 400,
+    "defense": 155,
+    "speed": 98,
+    "kieuToc": "Toc dai",
+    "mauToc": "Tim",
+    "trangPhuc": "Arcane Robe",
+    "skills": [
+      "Fireball",
+      "Meteor"
+    ],
+    "trangThai": "active"
+  },
+  {
+    "maNhanVat": "NV009",
+    "maTaiKhoan": "TK006",
+    "tenNhanVat": "Bran",
+    "maClass": "CLS001",
+    "level": 12,
+    "exp": 3100,
+    "hp": 1500,
+    "mana": 360,
+    "attack": 225,
+    "defense": 205,
+    "speed": 84,
+    "kieuToc": "Toc ngan",
+    "mauToc": "Den",
+    "trangPhuc": "Iron Armor",
+    "skills": [
+      "Slash",
+      "Shield Block"
+    ],
+    "trangThai": "active"
+  },
+  {
+    "maNhanVat": "NV010",
+    "maTaiKhoan": "TK007",
+    "tenNhanVat": "Nyx",
+    "maClass": "CLS003",
+    "level": 27,
+    "exp": 11900,
+    "hp": 1540,
+    "mana": 720,
+    "attack": 445,
+    "defense": 185,
+    "speed": 151,
+    "kieuToc": "Toc ngan",
+    "mauToc": "Trang",
+    "trangPhuc": "Shadow Suit",
+    "skills": [
+      "Backstab",
+      "Poison Blade"
+    ],
+    "trangThai": "active"
+  }
+]

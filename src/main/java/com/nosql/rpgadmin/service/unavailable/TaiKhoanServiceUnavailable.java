@@ -60,6 +60,11 @@ public class TaiKhoanServiceUnavailable implements TaiKhoanService {
     }
 
     @Override
+    public boolean updatePassword(String maTaiKhoan, String newPassword) {
+        return false;
+    }
+
+    @Override
     public boolean isDatabaseAvailable() {
         return false;
     }

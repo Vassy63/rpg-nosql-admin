@@ -1,6 +1,14 @@
+# Trích xuất từ application-ui.yml
 spring:
-  profiles:
-    active: ui
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration
+      # ...
+app:
+  database:
+    mongodb:
+      enabled: false
+
   application:
     name: rpg-nosql-admin
   messages:

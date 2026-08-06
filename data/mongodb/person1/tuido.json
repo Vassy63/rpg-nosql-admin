@@ -1,0 +1,211 @@
+[
+  {
+    "maTuiDo": "TD001",
+    "maTaiKhoan": "TK001",
+    "maNhanVat": "NV001",
+    "maVatPham": "VP001",
+    "soLuong": 1,
+    "dangTrangBi": true,
+    "ngayNhan": "2026-07-25T10:30:00",
+    "capNhatLanCuoi": "2026-07-25T10:30:00",
+    "ghiChu": "Đang trang bị cho Arthas"
+  },
+  {
+    "maTuiDo": "TD001",
+    "maTaiKhoan": "TK001",
+    "maNhanVat": null,
+    "maVatPham": "VP002",
+    "soLuong": 15,
+    "dangTrangBi": false,
+    "ngayNhan": "2026-07-25T11:00:00",
+    "capNhatLanCuoi": "2026-07-25T11:00:00",
+    "ghiChu": "Vật phẩm tiêu hao"
+  },
+  {
+    "maTuiDo": "TD001",
+    "maTaiKhoan": "TK001",
+    "maNhanVat": "NV002",
+    "maVatPham": "VP003",
+    "soLuong": 1,
+    "dangTrangBi": true,
+    "ngayNhan": "2026-07-25T12:15:00",
+    "capNhatLanCuoi": "2026-07-25T12:15:00",
+    "ghiChu": "Đang trang bị cho Luna"
+  },
+  {
+    "maTuiDo": "TD002",
+    "maTaiKhoan": "TK002",
+    "maNhanVat": "NV003",
+    "maVatPham": "VP004",
+    "soLuong": 1,
+    "dangTrangBi": true,
+    "ngayNhan": "2026-07-26T09:15:00",
+    "capNhatLanCuoi": "2026-07-26T09:15:00",
+    "ghiChu": "Đang trang bị cho Kael"
+  },
+  {
+    "maTuiDo": "TD002",
+    "maTaiKhoan": "TK002",
+    "maNhanVat": null,
+    "maVatPham": "VP002",
+    "soLuong": 8,
+    "dangTrangBi": false,
+    "ngayNhan": "2026-07-26T09:30:00",
+    "capNhatLanCuoi": "2026-07-26T09:30:00",
+    "ghiChu": ""
+  },
+  {
+    "maTuiDo": "TD003",
+    "maTaiKhoan": "TK003",
+    "maNhanVat": "NV004",
+    "maVatPham": "VP003",
+    "soLuong": 1,
+    "dangTrangBi": false,
+    "ngayNhan": "2026-07-24T08:00:00",
+    "capNhatLanCuoi": "2026-07-24T08:00:00",
+    "ghiChu": "Tài khoản bị khóa"
+  },
+  {
+    "maTuiDo": "TD002",
+    "maTaiKhoan": "TK002",
+    "maNhanVat": null,
+    "maVatPham": "VP014",
+    "soLuong": 2,
+    "dangTrangBi": false,
+    "ngayNhan": "2026-07-26T15:20:00",
+    "capNhatLanCuoi": "2026-07-26T15:20:00",
+    "ghiChu": "Thuốc tăng tốc"
+  },
+  {
+    "maTuiDo": "TD004",
+    "maTaiKhoan": "TK004",
+    "maNhanVat": "NV006",
+    "maVatPham": "VP006",
+    "soLuong": 1,
+    "dangTrangBi": true,
+    "ngayNhan": "2026-07-25T09:10:00",
+    "capNhatLanCuoi": "2026-07-28T07:35:00",
+    "ghiChu": "Trang bị cho Sylvara"
+  },
+  {
+    "maTuiDo": "TD004",
+    "maTaiKhoan": "TK004",
+    "maNhanVat": "NV007",
+    "maVatPham": "VP007",
+    "soLuong": 1,
+    "dangTrangBi": true,
+    "ngayNhan": "2026-07-25T09:25:00",
+    "capNhatLanCuoi": "2026-07-28T07:35:00",
+    "ghiChu": "Trang bị cho Aurelion"
+  },
+  {
+    "maTuiDo": "TD004",
+    "maTaiKhoan": "TK004",
+    "maNhanVat": null,
+    "maVatPham": "VP002",
+    "soLuong": 12,
+    "dangTrangBi": false,
+    "ngayNhan": "2026-07-25T10:00:00",
+    "capNhatLanCuoi": "2026-07-28T07:35:00",
+    "ghiChu": "Vật phẩm tiêu hao"
+  },
+  {
+    "maTuiDo": "TD004",
+    "maTaiKhoan": "TK004",
+    "maNhanVat": null,
+    "maVatPham": "VP008",
+    "soLuong": 8,
+    "dangTrangBi": false,
+    "ngayNhan": "2026-07-25T10:05:00",
+    "capNhatLanCuoi": "2026-07-28T07:35:00",
+    "ghiChu": "Vật phẩm tiêu hao"
+  },
+  {
+    "maTuiDo": "TD005",
+    "maTaiKhoan": "TK005",
+    "maNhanVat": "NV008",
+    "maVatPham": "VP013",
+    "soLuong": 1,
+    "dangTrangBi": true,
+    "ngayNhan": "2026-07-25T14:40:00",
+    "capNhatLanCuoi": "2026-07-27T21:10:00",
+    "ghiChu": "Trang bị cho Morrigan"
+  },
+  {
+    "maTuiDo": "TD005",
+    "maTaiKhoan": "TK005",
+    "maNhanVat": null,
+    "maVatPham": "VP008",
+    "soLuong": 20,
+    "dangTrangBi": false,
+    "ngayNhan": "2026-07-25T15:00:00",
+    "capNhatLanCuoi": "2026-07-27T21:10:00",
+    "ghiChu": "Mua trong shop"
+  },
+  {
+    "maTuiDo": "TD005",
+    "maTaiKhoan": "TK005",
+    "maNhanVat": null,
+    "maVatPham": "VP012",
+    "soLuong": 1,
+    "dangTrangBi": false,
+    "ngayNhan": "2026-07-26T18:30:00",
+    "capNhatLanCuoi": "2026-07-27T21:10:00",
+    "ghiChu": "Phần thưởng sự kiện"
+  },
+  {
+    "maTuiDo": "TD006",
+    "maTaiKhoan": "TK006",
+    "maNhanVat": "NV009",
+    "maVatPham": "VP011",
+    "soLuong": 1,
+    "dangTrangBi": true,
+    "ngayNhan": "2026-07-25T16:10:00",
+    "capNhatLanCuoi": "2026-07-28T08:00:00",
+    "ghiChu": "Trang bị cho Bran"
+  },
+  {
+    "maTuiDo": "TD006",
+    "maTaiKhoan": "TK006",
+    "maNhanVat": null,
+    "maVatPham": "VP002",
+    "soLuong": 6,
+    "dangTrangBi": false,
+    "ngayNhan": "2026-07-25T16:30:00",
+    "capNhatLanCuoi": "2026-07-28T08:00:00",
+    "ghiChu": ""
+  },
+  {
+    "maTuiDo": "TD006",
+    "maTaiKhoan": "TK006",
+    "maNhanVat": null,
+    "maVatPham": "VP008",
+    "soLuong": 10,
+    "dangTrangBi": false,
+    "ngayNhan": "2026-07-25T16:35:00",
+    "capNhatLanCuoi": "2026-07-28T08:00:00",
+    "ghiChu": ""
+  },
+  {
+    "maTuiDo": "TD007",
+    "maTaiKhoan": "TK007",
+    "maNhanVat": "NV010",
+    "maVatPham": "VP010",
+    "soLuong": 1,
+    "dangTrangBi": true,
+    "ngayNhan": "2026-07-26T22:10:00",
+    "capNhatLanCuoi": "2026-07-27T23:45:00",
+    "ghiChu": "Trang bị cho Nyx"
+  },
+  {
+    "maTuiDo": "TD007",
+    "maTaiKhoan": "TK007",
+    "maNhanVat": null,
+    "maVatPham": "VP014",
+    "soLuong": 3,
+    "dangTrangBi": false,
+    "ngayNhan": "2026-07-26T22:15:00",
+    "capNhatLanCuoi": "2026-07-27T23:45:00",
+    "ghiChu": ""
+  }
+]
