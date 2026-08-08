@@ -36,5 +36,10 @@ public interface TaiKhoanService {
      */
     boolean changeStatus(String maTaiKhoan, String trangThai);
 
+    /**
+     * Đổi mật khẩu tài khoản.
+     */
+    boolean updatePassword(String maTaiKhoan, String newPassword);
+
     boolean isDatabaseAvailable();
 }
