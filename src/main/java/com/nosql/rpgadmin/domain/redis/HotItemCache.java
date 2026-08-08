@@ -19,8 +19,6 @@ public class HotItemCache {
 
     private String maVatPham;
     private String tenVatPham;
-    private Long luotXem;
-    private Long luotMua;
     private Long luotGiaoDich;
     private Double diemPhoiBien;
     private Long ttlSeconds; // TTL còn lại tính bằng giây

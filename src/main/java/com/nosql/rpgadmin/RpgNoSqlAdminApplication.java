@@ -23,15 +23,8 @@ import org.springframework.boot.autoconfigure.neo4j.Neo4jAutoConfiguration;
  *   - Redis, Cassandra, Neo4j vẫn bị exclude tại đây (không triển khai trong giai đoạn này)
  *   - Service MongoDB thật được load (@Profile("docker"))
  */
-@SpringBootApplication(exclude = {
-    // Redis - chưa triển khai
-    RedisAutoConfiguration.class,
-    RedisRepositoriesAutoConfiguration.class,
-    // Cassandra - chưa triển khai
-    CassandraAutoConfiguration.class,
-    CassandraDataAutoConfiguration.class,
-    CassandraRepositoriesAutoConfiguration.class,
     // Neo4j - chưa triển khai
+@SpringBootApplication(exclude = {
     Neo4jAutoConfiguration.class,
     Neo4jDataAutoConfiguration.class,
     Neo4jRepositoriesAutoConfiguration.class

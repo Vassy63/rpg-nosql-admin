@@ -12,10 +12,5 @@ public interface PlayerActivityLogService {
 
     List<PlayerActivityLog> findByPlayerIdAndDate(String playerId, LocalDate date);
 
-    List<PlayerActivityLog> findByPlayerIdAndDateRange(String playerId,
-                                                        LocalDate tuNgay, LocalDate denNgay);
-
-    List<PlayerActivityLog> findByPlayerId(String playerId, int limit);
-
     boolean isDatabaseAvailable();
 }

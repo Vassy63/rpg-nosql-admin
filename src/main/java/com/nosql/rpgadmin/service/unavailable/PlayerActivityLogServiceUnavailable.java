@@ -22,17 +22,6 @@ public class PlayerActivityLogServiceUnavailable implements PlayerActivityLogSer
     }
 
     @Override
-    public List<PlayerActivityLog> findByPlayerIdAndDateRange(String playerId,
-                                                               LocalDate tuNgay, LocalDate denNgay) {
-        return Collections.emptyList();
-    }
-
-    @Override
-    public List<PlayerActivityLog> findByPlayerId(String playerId, int limit) {
-        return Collections.emptyList();
-    }
-
-    @Override
     public boolean isDatabaseAvailable() {
         return false;
     }
