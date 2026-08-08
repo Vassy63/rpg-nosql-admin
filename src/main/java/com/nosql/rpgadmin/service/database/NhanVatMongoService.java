@@ -98,6 +98,13 @@ public class NhanVatMongoService implements NhanVatService {
                 log.warn("NhanVat maNhanVat đã tồn tại: {}", dto.getMaNhanVat());
                 return Optional.empty();
             }
+            if (dto.getMaClass() == null || dto.getMaClass().isBlank() || !classNhanVatRepository.existsByMaClass(dto.getMaClass())) {
+                log.warn("Class không hợp lệ hoặc không tồn tại: {}", dto.getMaClass());
+                return Optional.empty();
+            }
+            if (dto.getMaNhanVat() == null || dto.getMaNhanVat().isBlank()) {
+                dto.setMaNhanVat("NV" + java.util.UUID.randomUUID().toString().substring(0, 8).toUpperCase());
+            }
             NhanVat entity = toEntity(dto);
             NhanVat saved = nhanVatRepository.save(entity);
             return Optional.of(toDto(saved));
@@ -112,6 +119,10 @@ public class NhanVatMongoService implements NhanVatService {
         try {
             Optional<NhanVat> existing = nhanVatRepository.findByMaNhanVat(maNhanVat);
             if (existing.isEmpty()) {
+                return Optional.empty();
+            }
+            if (dto.getMaClass() == null || dto.getMaClass().isBlank() || !classNhanVatRepository.existsByMaClass(dto.getMaClass())) {
+                log.warn("Class không hợp lệ hoặc không tồn tại: {}", dto.getMaClass());
                 return Optional.empty();
             }
             NhanVat entity = existing.get();

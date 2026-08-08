@@ -37,7 +37,7 @@
                 <div th:if="${classes == null or classes.isEmpty()}" class="text-center py-5" id="empty-state">
                     <i class="bi bi-shield-star display-3 text-muted"></i>
                     <h5 class="text-muted mt-3">Chưa có dữ liệu class nhân vật</h5>
-                    <p class="text-muted small">Kết nối MongoDB để xem danh sách class.</p>
+                    <p class="text-muted small">Hãy nhấn nút Thêm class để tạo dữ liệu mới.</p>
                 </div>
                 <div th:if="${classes != null and !classes.isEmpty()}" class="table-responsive" id="data-table">
                     <table class="table table-hover table-rpg mb-0">

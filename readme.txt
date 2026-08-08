@@ -8,6 +8,7 @@ docker-compose up -d
 xóa dữ liệu build cũ của java
 mvn clean 
 mvn clean package
+mvn clean package -DskipTests
 chạy lại ứng dụng 
 $env:MONGODB_URI="mongodb://root:rootpassword@localhost:27018/rpg_nosql?authSource=admin"
 nạp dữ liệu 

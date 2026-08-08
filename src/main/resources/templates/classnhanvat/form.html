@@ -30,13 +30,20 @@
                 <form th:action="${classDto?.maClass != null ? '/admin/classes/' + classDto.maClass : '/admin/classes'}"
                       method="post" th:object="${classDto}" id="class-form">
                     <div class="row g-3">
-                        <div class="col-12 col-md-6">
+                        <div class="col-12 col-md-4">
+                            <label for="maClass" class="form-label">Mã Class <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="maClass" th:field="*{maClass}"
+                                   th:readonly="${classDto.maClass != null and !classDto.maClass.isEmpty()}"
+                                   th:classappend="${#fields.hasErrors('maClass') ? ' is-invalid' : ''}" placeholder="VD: CLS001"/>
+                            <div class="invalid-feedback" th:errors="*{maClass}">Lỗi</div>
+                        </div>
+                        <div class="col-12 col-md-4">
                             <label for="tenClass" class="form-label">Tên Class <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" id="tenClass" th:field="*{tenClass}"
                                    th:classappend="${#fields.hasErrors('tenClass') ? ' is-invalid' : ''}"/>
                             <div class="invalid-feedback" th:errors="*{tenClass}">Lỗi</div>
                         </div>
-                        <div class="col-12 col-md-6">
+                        <div class="col-12 col-md-4">
                             <label for="trangThai" class="form-label">Trạng thái</label>
                             <select class="form-select" id="trangThai" th:field="*{trangThai}">
                                 <option value="active">Active</option>
