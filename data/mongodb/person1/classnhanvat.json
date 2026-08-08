@@ -1,0 +1,104 @@
+[
+  {
+    "maClass": "CLS001",
+    "tenClass": "Warrior",
+    "moTa": "Class cận chiến, phòng thủ cao.",
+    "baseHp": 1200,
+    "baseMana": 300,
+    "baseAttack": 150,
+    "baseDefense": 180,
+    "baseSpeed": 80,
+    "kyNangMacDinh": [
+      "Slash",
+      "Shield Block",
+      "Berserk"
+    ],
+    "loaiVuKhiChoPhep": [
+      "Sword",
+      "Shield",
+      "Axe"
+    ],
+    "trangThai": "active"
+  },
+  {
+    "maClass": "CLS002",
+    "tenClass": "Mage",
+    "moTa": "Class tấn công phép thuật, mana cao.",
+    "baseHp": 800,
+    "baseMana": 1500,
+    "baseAttack": 180,
+    "baseDefense": 80,
+    "baseSpeed": 90,
+    "kyNangMacDinh": [
+      "Fireball",
+      "Ice Shield",
+      "Meteor"
+    ],
+    "loaiVuKhiChoPhep": [
+      "Staff",
+      "Magic Book"
+    ],
+    "trangThai": "active"
+  },
+  {
+    "maClass": "CLS003",
+    "tenClass": "Assassin",
+    "moTa": "Class sát thủ, tốc độ cao.",
+    "baseHp": 900,
+    "baseMana": 500,
+    "baseAttack": 220,
+    "baseDefense": 100,
+    "baseSpeed": 140,
+    "kyNangMacDinh": [
+      "Backstab",
+      "Dash",
+      "Poison Blade"
+    ],
+    "loaiVuKhiChoPhep": [
+      "Dagger",
+      "Short Sword"
+    ],
+    "trangThai": "active"
+  },
+  {
+    "maClass": "CLS004",
+    "tenClass": "Archer",
+    "moTa": "Class đánh xa, tốc độ và độ chính xác cao.",
+    "baseHp": 950,
+    "baseMana": 650,
+    "baseAttack": 190,
+    "baseDefense": 100,
+    "baseSpeed": 130,
+    "kyNangMacDinh": [
+      "Power Shot",
+      "Multi Arrow",
+      "Eagle Eye"
+    ],
+    "loaiVuKhiChoPhep": [
+      "Bow",
+      "Crossbow"
+    ],
+    "trangThai": "active"
+  },
+  {
+    "maClass": "CLS005",
+    "tenClass": "Paladin",
+    "moTa": "Class hỗ trợ và phòng thủ, có khả năng hồi phục.",
+    "baseHp": 1350,
+    "baseMana": 900,
+    "baseAttack": 140,
+    "baseDefense": 210,
+    "baseSpeed": 75,
+    "kyNangMacDinh": [
+      "Holy Strike",
+      "Divine Shield",
+      "Heal"
+    ],
+    "loaiVuKhiChoPhep": [
+      "Sword",
+      "Shield",
+      "Mace"
+    ],
+    "trangThai": "active"
+  }
+]

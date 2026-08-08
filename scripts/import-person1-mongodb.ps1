@@ -17,25 +17,29 @@ if ($Replace) {
     Write-Host "Chế độ: Append (chỉ thực hiện nếu collection trống)"
 }
 
-# Khai báo đường dẫn 3 file JSON
+# Khai báo đường dẫn 4 file JSON
 $NhanVatJson = Join-Path $DataDir "nhanvat.json"
 $TaiKhoanJson = Join-Path $DataDir "taikhoan.json"
 $TuDoJson = Join-Path $DataDir "tuido.json"
+$ClassNhanVatJson = Join-Path $DataDir "classnhanvat.json"
 
 # Kiểm tra sự tồn tại của các file
 if (-not (Test-Path $NhanVatJson)) { Write-Error "Không tìm thấy: $NhanVatJson"; exit 1 }
 if (-not (Test-Path $TaiKhoanJson)) { Write-Error "Không tìm thấy: $TaiKhoanJson"; exit 1 }
 if (-not (Test-Path $TuDoJson)) { Write-Error "Không tìm thấy: $TuDoJson"; exit 1 }
+if (-not (Test-Path $ClassNhanVatJson)) { Write-Error "Không tìm thấy: $ClassNhanVatJson"; exit 1 }
 
 # Đọc số lượng documents trong JSON
 $NhanVatJsonCount = (Get-Content $NhanVatJson -Raw | ConvertFrom-Json).Count
 $TaiKhoanJsonCount = (Get-Content $TaiKhoanJson -Raw | ConvertFrom-Json).Count
 $TuDoJsonCount = (Get-Content $TuDoJson -Raw | ConvertFrom-Json).Count
+$ClassNhanVatJsonCount = (Get-Content $ClassNhanVatJson -Raw | ConvertFrom-Json).Count
 
 Write-Host ""
 Write-Host "nhanvat.json: $NhanVatJsonCount documents"
 Write-Host "taikhoan.json: $TaiKhoanJsonCount documents"
 Write-Host "tuido.json: $TuDoJsonCount documents"
+Write-Host "classnhanvat.json: $ClassNhanVatJsonCount documents"
 
 Write-Host ""
 Write-Host "Kiểm tra MongoDB container..." -ForegroundColor Yellow
@@ -71,6 +75,7 @@ var dbInst = db.getSiblingDB(process.env.MONGO_INITDB_DATABASE);
 print('COUNT_NV=' + dbInst.nhanvat.countDocuments({}));
 print('COUNT_TK=' + dbInst.taikhoan.countDocuments({}));
 print('COUNT_TD=' + dbInst.tuido.countDocuments({}));
+print('COUNT_CNV=' + dbInst.classnhanvat.countDocuments({}));
 "@
 
 $CountOutput = $JSCheckCurrent | docker compose exec -T mongodb mongosh --quiet 2>&1
@@ -82,24 +87,27 @@ if ($LASTEXITCODE -ne 0) {
 $ExistingNhanVat = 0
 $ExistingTaiKhoan = 0
 $ExistingTuDo = 0
+$ExistingClassNhanVat = 0
 
 foreach ($line in $CountOutput) {
     if ($line -match "COUNT_NV=(\d+)$") { $ExistingNhanVat = [int]$matches[1] }
     if ($line -match "COUNT_TK=(\d+)$") { $ExistingTaiKhoan = [int]$matches[1] }
     if ($line -match "COUNT_TD=(\d+)$") { $ExistingTuDo = [int]$matches[1] }
+    if ($line -match "COUNT_CNV=(\d+)$") { $ExistingClassNhanVat = [int]$matches[1] }
 }
 
 Write-Host "  nhanvat: $ExistingNhanVat documents"
 Write-Host "  taikhoan: $ExistingTaiKhoan documents"
 Write-Host "  tuido: $ExistingTuDo documents"
+Write-Host "  classnhanvat: $ExistingClassNhanVat documents"
 
-if (($ExistingNhanVat -gt 0 -or $ExistingTaiKhoan -gt 0 -or $ExistingTuDo -gt 0) -and -not $Replace) {
+if (($ExistingNhanVat -gt 0 -or $ExistingTaiKhoan -gt 0 -or $ExistingTuDo -gt 0 -or $ExistingClassNhanVat -gt 0) -and -not $Replace) {
     Write-Error "Collection đã có dữ liệu. Phải dùng cờ -Replace để tiếp tục."
     exit 1
 }
 
 # Xóa dữ liệu cũ nếu dùng cờ -Replace
-if ($Replace -and ($ExistingNhanVat -gt 0 -or $ExistingTaiKhoan -gt 0 -or $ExistingTuDo -gt 0)) {
+if ($Replace -and ($ExistingNhanVat -gt 0 -or $ExistingTaiKhoan -gt 0 -or $ExistingTuDo -gt 0 -or $ExistingClassNhanVat -gt 0)) {
     Write-Host ""
     Write-Host "Xóa dữ liệu cũ (deleteMany)..." -ForegroundColor Yellow
     
@@ -111,6 +119,7 @@ var dbInst = db.getSiblingDB(process.env.MONGO_INITDB_DATABASE);
 dbInst.nhanvat.deleteMany({});
 dbInst.taikhoan.deleteMany({});
 dbInst.tuido.deleteMany({});
+dbInst.classnhanvat.deleteMany({});
 print('Deleted old data.');
 "@
     $DeleteOutput = $JSDelete | docker compose exec -T mongodb mongosh --quiet 2>&1
@@ -155,6 +164,16 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
+# Import Collection 4: classnhanvat
+Write-Host ""
+Write-Host "Import classnhanvat..." -ForegroundColor Yellow
+$ImportClassNhanVatOutput = docker compose exec -T mongodb sh -lc "mongoimport --username `$MONGO_INITDB_ROOT_USERNAME --password `$MONGO_INITDB_ROOT_PASSWORD --authenticationDatabase admin --db `$MONGO_INITDB_DATABASE --collection classnhanvat --file /imports/person1/classnhanvat.json --jsonArray" 2>&1
+Write-Host ($ImportClassNhanVatOutput | Out-String)
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "Import classnhanvat thất bại (Exit code: $LASTEXITCODE)"
+    exit 1
+}
+
 # Bật lại ErrorActionPreference như ban đầu
 $ErrorActionPreference = $OldErrorPreference
 
@@ -170,6 +189,7 @@ var dbInst = db.getSiblingDB(process.env.MONGO_INITDB_DATABASE);
 print('FINAL_NV=' + dbInst.nhanvat.countDocuments({}));
 print('FINAL_TK=' + dbInst.taikhoan.countDocuments({}));
 print('FINAL_TD=' + dbInst.tuido.countDocuments({}));
+print('FINAL_CNV=' + dbInst.classnhanvat.countDocuments({}));
 "@
 
 $CheckOutput = $JSCheckFinal | docker compose exec -T mongodb mongosh --quiet 2>&1
@@ -181,11 +201,13 @@ if ($LASTEXITCODE -ne 0) {
 $FinalNhanVat = 0
 $FinalTaiKhoan = 0
 $FinalTuDo = 0
+$FinalClassNhanVat = 0
 
 foreach ($line in $CheckOutput) {
     if ($line -match "FINAL_NV=(\d+)$") { $FinalNhanVat = [int]$matches[1] }
     if ($line -match "FINAL_TK=(\d+)$") { $FinalTaiKhoan = [int]$matches[1] }
     if ($line -match "FINAL_TD=(\d+)$") { $FinalTuDo = [int]$matches[1] }
+    if ($line -match "FINAL_CNV=(\d+)$") { $FinalClassNhanVat = [int]$matches[1] }
 }
 
 Write-Host ""
@@ -194,8 +216,9 @@ Write-Host "|----------------------|------|---------|"
 Write-Host "| nhanvat              | $NhanVatJsonCount    | $FinalNhanVat       |"
 Write-Host "| taikhoan             | $TaiKhoanJsonCount    | $FinalTaiKhoan       |"
 Write-Host "| tuido                | $TuDoJsonCount    | $FinalTuDo       |"
+Write-Host "| classnhanvat         | $ClassNhanVatJsonCount    | $FinalClassNhanVat       |"
 
-if ($FinalNhanVat -ne $NhanVatJsonCount -or $FinalTaiKhoan -ne $TaiKhoanJsonCount -or $FinalTuDo -ne $TuDoJsonCount) {
+if ($FinalNhanVat -ne $NhanVatJsonCount -or $FinalTaiKhoan -ne $TaiKhoanJsonCount -or $FinalTuDo -ne $TuDoJsonCount -or $FinalClassNhanVat -ne $ClassNhanVatJsonCount) {
     Write-Error "Số lượng document sau import không khớp!"
     exit 1
 }

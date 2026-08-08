@@ -10,9 +10,9 @@ import java.util.Optional;
  */
 public interface ClassNhanVatService {
 
-    List<ClassNhanVatDto> findAll(int page, int size, String trangThai);
-
     List<ClassNhanVatDto> findAll();
+
+    List<ClassNhanVatDto> findAll(int page, int size, String trangThai);
 
     Optional<ClassNhanVatDto> findByMaClass(String maClass);
 
@@ -21,6 +21,8 @@ public interface ClassNhanVatService {
     Optional<ClassNhanVatDto> save(ClassNhanVatDto dto);
 
     Optional<ClassNhanVatDto> update(String maClass, ClassNhanVatDto dto);
+
+    boolean delete(String maClass);
 
     boolean isDatabaseAvailable();
 }

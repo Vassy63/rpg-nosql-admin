@@ -21,9 +21,13 @@ public class ClassNhanVatServiceUnavailable implements ClassNhanVatService {
         return Collections.emptyList();
     }
 
+    // @Override
+    // public List<ClassNhanVatDto> findAll() {
+    // return Collections.emptyList();
+    // }
     @Override
     public List<ClassNhanVatDto> findAll() {
-        return Collections.emptyList();
+        return List.of();
     }
 
     @Override
@@ -50,4 +54,10 @@ public class ClassNhanVatServiceUnavailable implements ClassNhanVatService {
     public boolean isDatabaseAvailable() {
         return false;
     }
+
+    @Override
+    public boolean delete(String maClass) {
+        return false;
+    }
+
 }

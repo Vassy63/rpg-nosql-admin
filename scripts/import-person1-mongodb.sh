@@ -1,7 +1,7 @@
 #!/bin/bash
 # =============================================================
 # import-person1-mongodb.sh
-# Import dữ liệu Person 1 vào MongoDB: taikhoan, nhanvat và tuido.
+# Import dữ liệu Person 1 vào MongoDB: taikhoan, nhanvat, tuido và classnhanvat.
 # Chỉ import collection của người thứ 1. Không drop DB.
 # Usage:
 #   ./scripts/import-person1-mongodb.sh
@@ -45,6 +45,7 @@ fi
 TK_JSON="$DATA_DIR/taikhoan.json"
 NV_JSON="$DATA_DIR/nhanvat.json"
 TD_JSON="$DATA_DIR/tuido.json"
+CNV_JSON="$DATA_DIR/classnhanvat.json"
 
 if [ ! -f "$TK_JSON" ]; then
     echo "ERROR: Không tìm thấy $TK_JSON"
@@ -58,15 +59,21 @@ if [ ! -f "$TD_JSON" ]; then
     echo "ERROR: Không tìm thấy $TD_JSON"
     exit 1
 fi
+if [ ! -f "$CNV_JSON" ]; then
+    echo "ERROR: Không tìm thấy $CNV_JSON"
+    exit 1
+fi
 
 TK_COUNT=$(python3 -c "import json; print(len(json.load(open('$TK_JSON'))))" 2>/dev/null || echo "?")
 NV_COUNT=$(python3 -c "import json; print(len(json.load(open('$NV_JSON'))))" 2>/dev/null || echo "?")
 TD_COUNT=$(python3 -c "import json; print(len(json.load(open('$TD_JSON'))))" 2>/dev/null || echo "?")
+CNV_COUNT=$(python3 -c "import json; print(len(json.load(open('$CNV_JSON'))))" 2>/dev/null || echo "?")
 
 echo ""
 echo "taikhoan.json: $TK_COUNT documents"
 echo "nhanvat.json: $NV_COUNT documents"
 echo "tuido.json: $TD_COUNT documents"
+echo "classnhanvat.json: $CNV_COUNT documents"
 
 # Kiểm tra MongoDB healthy
 echo ""
@@ -133,6 +140,19 @@ docker compose exec -T mongodb mongoimport \
     --jsonArray \
     $DROP_FLAG
 
+# Import classnhanvat
+echo ""
+echo "Import classnhanvat..."
+docker compose exec -T mongodb mongoimport \
+    --username "$MONGO_USER" \
+    --password "$MONGO_PASSWORD" \
+    --authenticationDatabase admin \
+    --db "$MONGO_DB" \
+    --collection classnhanvat \
+    --file /imports/person1/classnhanvat.json \
+    --jsonArray \
+    $DROP_FLAG
+
 # Kiểm tra sau import
 echo ""
 echo "=== Kiểm tra sau import ==="
@@ -148,6 +168,10 @@ AFTER_TD=$(docker compose exec -T mongodb mongosh --quiet \
     --username "$MONGO_USER" --password "$MONGO_PASSWORD" \
     --authenticationDatabase admin \
     --eval "db.getSiblingDB('$MONGO_DB').tuido.countDocuments()" 2>/dev/null | tail -1)
+AFTER_CNV=$(docker compose exec -T mongodb mongosh --quiet \
+    --username "$MONGO_USER" --password "$MONGO_PASSWORD" \
+    --authenticationDatabase admin \
+    --eval "db.getSiblingDB('$MONGO_DB').classnhanvat.countDocuments()" 2>/dev/null | tail -1)
 
 echo ""
 echo "| Collection           | JSON | MongoDB |"
@@ -155,6 +179,7 @@ echo "|----------------------|------|---------|"
 printf "| %-20s | %-4s | %-7s |\n" "taikhoan" "$TK_COUNT" "$AFTER_TK"
 printf "| %-20s | %-4s | %-7s |\n" "nhanvat" "$NV_COUNT" "$AFTER_NV"
 printf "| %-20s | %-4s | %-7s |\n" "tuido" "$TD_COUNT" "$AFTER_TD"
+printf "| %-20s | %-4s | %-7s |\n" "classnhanvat" "$CNV_COUNT" "$AFTER_CNV"
 
 echo ""
 echo "=== Import hoàn thành ==="
