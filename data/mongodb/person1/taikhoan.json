@@ -1,0 +1,79 @@
+[
+  {
+    "maTaiKhoan": "TK001",
+    "tenDangNhap": "dragonknight",
+    "email": "dragon@example.com",
+    "matKhauHash": "$2a$10$hashed_demo_001",
+    "trangThai": "active",
+    "gioiHanNhanVat": 2,
+    "ngayTao": "2026-07-21T08:30:00",
+    "lanDangNhapCuoi": "2026-07-25T19:20:00",
+    "ghiChu": ""
+  },
+  {
+    "maTaiKhoan": "TK002",
+    "tenDangNhap": "shadowhunter",
+    "email": "shadow@example.com",
+    "matKhauHash": "$2a$10$hashed_demo_002",
+    "trangThai": "active",
+    "gioiHanNhanVat": 2,
+    "ngayTao": "2026-07-22T09:15:00",
+    "lanDangNhapCuoi": "2026-07-26T10:05:00",
+    "ghiChu": ""
+  },
+  {
+    "maTaiKhoan": "TK003",
+    "tenDangNhap": "firemage",
+    "email": "firemage@example.com",
+    "matKhauHash": "$2a$10$hashed_demo_003",
+    "trangThai": "banned",
+    "gioiHanNhanVat": 2,
+    "ngayTao": "2026-07-23T14:40:00",
+    "lanDangNhapCuoi": "2026-07-24T08:10:00",
+    "ghiChu": "Khóa do vi phạm quy định"
+  },
+  {
+    "maTaiKhoan": "TK004",
+    "tenDangNhap": "silverarrow",
+    "email": "silverarrow@example.com",
+    "matKhauHash": "$2a$10$hashed_demo_004",
+    "trangThai": "active",
+    "gioiHanNhanVat": 2,
+    "ngayTao": "2026-07-20T08:15:00",
+    "lanDangNhapCuoi": "2026-07-28T07:40:00",
+    "ghiChu": ""
+  },
+  {
+    "maTaiKhoan": "TK005",
+    "tenDangNhap": "darkoracle",
+    "email": "darkoracle@example.com",
+    "matKhauHash": "$2a$10$hashed_demo_005",
+    "trangThai": "active",
+    "gioiHanNhanVat": 2,
+    "ngayTao": "2026-07-20T10:30:00",
+    "lanDangNhapCuoi": "2026-07-27T21:15:00",
+    "ghiChu": ""
+  },
+  {
+    "maTaiKhoan": "TK006",
+    "tenDangNhap": "twinsoul",
+    "email": "twinsoul@example.com",
+    "matKhauHash": "$2a$10$hashed_demo_006",
+    "trangThai": "active",
+    "gioiHanNhanVat": 2,
+    "ngayTao": "2026-07-21T09:10:00",
+    "lanDangNhapCuoi": "2026-07-28T08:05:00",
+    "ghiChu": ""
+  },
+  {
+    "maTaiKhoan": "TK007",
+    "tenDangNhap": "nightfox",
+    "email": "nightfox@example.com",
+    "matKhauHash": "$2a$10$hashed_demo_007",
+    "trangThai": "active",
+    "gioiHanNhanVat": 2,
+    "ngayTao": "2026-07-22T14:20:00",
+    "lanDangNhapCuoi": "2026-07-27T23:50:00",
+    "ghiChu": ""
+  }
+]

@@ -146,4 +146,22 @@ public class TaiKhoanController {
         }
         return "redirect:/admin/taikhoan/" + maTaiKhoan;
     }
+
+    @PostMapping("/{maTaiKhoan}/password")
+    public String updatePassword(@PathVariable String maTaiKhoan,
+                                 @RequestParam String newPassword,
+                                 RedirectAttributes redirectAttributes) {
+        if (!taiKhoanService.isDatabaseAvailable()) {
+            redirectAttributes.addFlashAttribute("errorMsg",
+                    "Chưa kết nối cơ sở dữ liệu. Không thể đổi mật khẩu.");
+            return "redirect:/admin/taikhoan/" + maTaiKhoan;
+        }
+        boolean success = taiKhoanService.updatePassword(maTaiKhoan, newPassword);
+        if (success) {
+            redirectAttributes.addFlashAttribute("successMsg", "Đã đổi mật khẩu tài khoản thành công.");
+        } else {
+            redirectAttributes.addFlashAttribute("errorMsg", "Không thể đổi mật khẩu.");
+        }
+        return "redirect:/admin/taikhoan/" + maTaiKhoan;
+    }
 }

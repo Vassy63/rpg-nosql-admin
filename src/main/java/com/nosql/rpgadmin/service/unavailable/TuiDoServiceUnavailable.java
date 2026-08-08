@@ -20,6 +20,31 @@ public class TuiDoServiceUnavailable implements TuiDoService {
     }
 
     @Override
+    public boolean addItem(String maTaiKhoan, String maVatPham, int soLuong) {
+        return false;
+    }
+
+    @Override
+    public boolean updateItemQuantity(String maTaiKhoan, String maVatPham, int soLuong) {
+        return false;
+    }
+
+    @Override
+    public boolean equipItem(String maTaiKhoan, String maVatPham, String maNhanVat) {
+        return false;
+    }
+
+    @Override
+    public boolean unequipItem(String maTaiKhoan, String maVatPham) {
+        return false;
+    }
+
+    @Override
+    public boolean removeItem(String maTaiKhoan, String maVatPham) {
+        return false;
+    }
+
+    @Override
     public boolean isDatabaseAvailable() {
         return false;
     }

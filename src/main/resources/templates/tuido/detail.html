@@ -21,10 +21,15 @@
                 <li class="breadcrumb-item active" th:text="${maTaiKhoan}">Tài khoản</li>
             </ol>
         </nav>
-        <h2 class="section-title mb-3">
-            <i class="bi bi-bag me-2"></i>Túi đồ:
-            <code th:text="${maTaiKhoan}">-</code>
-        </h2>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="section-title mb-0">
+                <i class="bi bi-bag me-2"></i>Túi đồ:
+                <code th:text="${maTaiKhoan}">-</code>
+            </h2>
+            <button th:if="${dbAvailable}" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addItemModal">
+                <i class="bi bi-plus-circle me-1"></i> Thêm vật phẩm
+            </button>
+        </div>
 
         <div th:if="${!dbAvailable}" class="text-center py-5" id="db-not-connected">
             <i class="bi bi-database-x display-3 text-warning"></i>
@@ -54,8 +59,11 @@
                         <table class="table table-hover table-rpg mb-0">
                             <thead>
                             <tr>
-                                <th>Mã VP</th><th>Tên VP</th><th>Số lượng</th>
-                                <th>Nhân vật</th><th>Đang trang bị</th><th>Ngày nhận</th>
+                                <th>Mã VP</th>
+                                <th>Tên VP</th>
+                                <th style="width: 150px;">Số lượng</th>
+                                <th>Trạng thái trang bị</th>
+                                <th>Ngày nhận</th>
                                 <th>Hành động</th>
                             </tr>
                             </thead>
@@ -63,17 +71,65 @@
                             <tr th:each="item : ${tuiDo.items}">
                                 <td><code th:text="${item.maVatPham}">-</code></td>
                                 <td th:text="${item.tenVatPham ?: item.maVatPham}">-</td>
-                                <td th:text="${item.soLuong}">0</td>
-                                <td th:text="${item.tenNhanVat ?: item.maNhanVat ?: '-'}">-</td>
                                 <td>
-                                    <span th:if="${item.dangTrangBi}" class="badge bg-success">Đang trang bị</span>
+                                    <form th:action="@{/admin/tuido/{id}/update-quantity(id=${maTaiKhoan})}" method="post" class="d-flex gap-1">
+                                        <input type="hidden" name="maVatPham" th:value="${item.maVatPham}" />
+                                        <input type="number" name="soLuong" th:value="${item.soLuong}" class="form-control form-control-sm" min="1" required style="width: 70px;">
+                                        <button type="submit" class="btn btn-sm btn-outline-success"><i class="bi bi-check2"></i></button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <span th:if="${item.dangTrangBi}" class="badge bg-success">Đang trang bị (<span th:text="${item.tenNhanVat ?: item.maNhanVat}"></span>)</span>
                                     <span th:if="${!item.dangTrangBi}" class="badge bg-secondary">Chưa trang bị</span>
                                 </td>
                                 <td th:text="${item.ngayNhan != null ? #temporals.format(item.ngayNhan, 'dd/MM/yyyy') : '-'}">-</td>
                                 <td>
-                                    <button class="btn btn-xs btn-outline-danger" th:disabled="${!dbAvailable}">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
+                                    <div class="d-flex gap-1">
+                                        <!-- Equip / Unequip -->
+                                        <form th:if="${item.dangTrangBi}" th:action="@{/admin/tuido/{id}/unequip(id=${maTaiKhoan})}" method="post">
+                                            <input type="hidden" name="maVatPham" th:value="${item.maVatPham}" />
+                                            <button type="submit" class="btn btn-sm btn-warning" title="Gỡ trang bị">
+                                                <i class="bi bi-shield-minus"></i>
+                                            </button>
+                                        </form>
+                                        <button th:if="${!item.dangTrangBi}" type="button" class="btn btn-sm btn-info text-white" title="Trang bị" data-bs-toggle="modal" th:data-bs-target="'#equipModal-' + ${item.maVatPham}">
+                                            <i class="bi bi-shield-plus"></i>
+                                        </button>
+
+                                        <!-- Delete -->
+                                        <form th:action="@{/admin/tuido/{id}/remove(id=${maTaiKhoan})}" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa vật phẩm này khỏi túi đồ?');">
+                                            <input type="hidden" name="maVatPham" th:value="${item.maVatPham}" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Xóa vật phẩm">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                    <!-- Equip Modal for this item -->
+                                    <div th:if="${!item.dangTrangBi}" class="modal fade" th:id="'equipModal-' + ${item.maVatPham}" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Trang bị vật phẩm</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <form th:action="@{/admin/tuido/{id}/equip(id=${maTaiKhoan})}" method="post">
+                                                    <div class="modal-body text-start">
+                                                        <input type="hidden" name="maVatPham" th:value="${item.maVatPham}" />
+                                                        <p>Chọn nhân vật để trang bị <strong><span th:text="${item.tenVatPham ?: item.maVatPham}"></span></strong>:</p>
+                                                        <select class="form-select" name="maNhanVat" required>
+                                                            <option value="">-- Chọn nhân vật --</option>
+                                                            <option th:each="nv : ${nhanVats}" th:value="${nv.maNhanVat}" th:text="${nv.tenNhanVat + ' (Lv.' + nv.level + ')'}"></option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                                                        <button type="submit" class="btn btn-primary">Xác nhận trang bị</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
                             </tbody>
@@ -85,6 +141,38 @@
 
     </main>
 </div>
+
+<!-- Modal Thêm Vật Phẩm -->
+<div class="modal fade" id="addItemModal" tabindex="-1" aria-hidden="true" th:if="${dbAvailable}">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Thêm Vật Phẩm Vào Túi Đồ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form th:action="@{/admin/tuido/{id}/items(id=${maTaiKhoan})}" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Chọn vật phẩm</label>
+                        <select class="form-select" name="maVatPham" required>
+                            <option value="">-- Chọn vật phẩm --</option>
+                            <option th:each="vp : ${vatPhams}" th:value="${vp.maVatPham}" th:text="${vp.tenVatPham + ' (' + vp.loai + ')'}"></option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Số lượng</label>
+                        <input type="number" class="form-control" name="soLuong" value="1" min="1" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Thêm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <div th:replace="~{fragments/modal-confirm :: modalConfirm}"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script th:src="@{/js/app.js}"></script>
