@@ -14,4 +14,7 @@ $env:MONGODB_URI="mongodb://root:rootpassword@localhost:27018/rpg_nosql?authSour
 nạp dữ liệu 
 .\scripts\import-person1-mongodb.ps1 -Replace
 .\scripts\import-person2-mongodb.ps1  
+Get-ChildItem -Path src -Recurse -File | Select-String "RedisAutoConfiguration"
+mvn dependency:tree | Select-String "spring-data-redis|lettuce|starter-data-redis"
 java -jar target\rpg-nosql-admin-app.jar --spring.profiles.active=docker
+

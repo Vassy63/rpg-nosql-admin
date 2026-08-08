@@ -16,6 +16,41 @@ import java.util.List;
 public class LeaderboardServiceUnavailable implements LeaderboardService {
 
     @Override
+    public void updatePlayerScore(String type, String season, String playerId, double scoreDelta) {
+        // No-op khi Redis không khả dụng
+    }
+
+    @Override
+    public void setPlayerScore(String type, String season, String playerId, double score) {
+        // No-op khi Redis không khả dụng
+    }
+
+    @Override
+    public Double getPlayerScore(String type, String season, String playerId) {
+        return null;
+    }
+
+    @Override
+    public Long getPlayerRank(String type, String season, String playerId) {
+        return null;
+    }
+
+    @Override
+    public List<LeaderboardEntry> getTopPlayers(String type, String season, int top) {
+        return Collections.emptyList();
+    }
+
+    @Override
+    public boolean setSeasonTTL(String type, String season, long timeoutInDays) {
+        return false;
+    }
+
+    @Override
+    public Long getSeasonTTL(String type, String season) {
+        return -1L;
+    }
+
+    @Override
     public List<LeaderboardEntry> getTopBossKill(String season, int top) {
         return Collections.emptyList();
     }
@@ -45,3 +80,4 @@ public class LeaderboardServiceUnavailable implements LeaderboardService {
         return false;
     }
 }
+

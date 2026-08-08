@@ -5,17 +5,22 @@
 spring:
   data:
     mongodb:
-      uri: ${MONGODB_URI:mongodb://root:rootpassword@localhost:27018/rpg_nosql?authSource=admin}
+      uri: ${MONGODB_URI}
       database: ${MONGODB_DATABASE:rpg_nosql}
+      auto-index-creation: true
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
+      password: ${REDIS_PASSWORD:}
+  cassandra:
+    contact-points: ${CASSANDRA_CONTACT_POINTS:localhost}
+    port: ${CASSANDRA_PORT:9043}
+    keyspace-name: ${CASSANDRA_KEYSPACE:rpg_logs}
+    local-datacenter: ${CASSANDRA_LOCAL_DATACENTER:datacenter1}
+    username: ${CASSANDRA_USER:cassandra}
+    password: ${CASSANDRA_PASSWORD:cassandra}
   autoconfigure:
     exclude:
-      # Redis - chưa triển khai
-      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
-      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
-      # Cassandra - chưa triển khai
-      - org.springframework.boot.autoconfigure.cassandra.CassandraAutoConfiguration
-      - org.springframework.boot.autoconfigure.data.cassandra.CassandraDataAutoConfiguration
-      - org.springframework.boot.autoconfigure.data.cassandra.CassandraRepositoriesAutoConfiguration
       # Neo4j - chưa triển khai
       - org.springframework.boot.autoconfigure.neo4j.Neo4jAutoConfiguration
       - org.springframework.boot.autoconfigure.data.neo4j.Neo4jDataAutoConfiguration
@@ -27,9 +32,9 @@ app:
     mongodb:
       enabled: true
     redis:
-      enabled: false
+      enabled: true
     cassandra:
-      enabled: false
+      enabled: true
     neo4j:
       enabled: false
 
