@@ -58,17 +58,16 @@
                         <table class="table table-hover table-rpg mb-0">
                             <thead>
                             <tr>
-                                <th>Mã VP</th><th>Tên VP</th><th>Lượt xem</th>
-                                <th>Lượt mua</th><th>Lượt GD</th><th>Điểm PB</th>
+                                <th>Thứ hạng</th><th>Mã VP</th><th>Tên VP</th>
+                                <th>Số GD thành công</th><th>Điểm phổ biến</th>
                                 <th>TTL</th><th>Thời điểm tạo</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <tr th:each="item : ${hotItems}">
+                            <tr th:each="item, stat : ${hotItems}">
+                                <td th:text="${stat.count}">1</td>
                                 <td><code th:text="${item.maVatPham}">-</code></td>
                                 <td th:text="${item.tenVatPham}">-</td>
-                                <td th:text="${item.luotXem}">0</td>
-                                <td th:text="${item.luotMua}">0</td>
                                 <td th:text="${item.luotGiaoDich}">0</td>
                                 <td th:text="${item.diemPhoiBien}">0</td>
                                 <td>

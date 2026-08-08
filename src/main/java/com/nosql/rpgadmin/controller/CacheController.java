@@ -21,8 +21,11 @@ public class CacheController {
 
     @GetMapping("/hot-items")
     public String hotItems(Model model) {
-        model.addAttribute("hotItems", hotItemCacheService.getHotItems());
-        model.addAttribute("dbAvailable", hotItemCacheService.isDatabaseAvailable());
+        boolean dbAvailable = hotItemCacheService.isDatabaseAvailable();
+        model.addAttribute("dbAvailable", dbAvailable);
+        if (dbAvailable) {
+            model.addAttribute("hotItems", hotItemCacheService.getHotItems());
+        }
         model.addAttribute("pageTitle", "Cache Vật phẩm Hot");
         model.addAttribute("activePage", "cache");
         return "cache/hot-items";
@@ -35,8 +38,12 @@ public class CacheController {
                     "Chưa kết nối Redis. Không thể xóa cache.");
             return "redirect:/admin/cache/hot-items";
         }
-        hotItemCacheService.clearCache();
-        redirectAttributes.addFlashAttribute("successMsg", "Đã xóa cache.");
+        boolean result = hotItemCacheService.clearCache();
+        if (result) {
+            redirectAttributes.addFlashAttribute("successMsg", "Đã xóa cache.");
+        } else {
+            redirectAttributes.addFlashAttribute("errorMsg", "Xóa cache thất bại.");
+        }
         return "redirect:/admin/cache/hot-items";
     }
 
@@ -47,8 +54,12 @@ public class CacheController {
                     "Chưa kết nối Redis hoặc MongoDB. Không thể tạo lại cache.");
             return "redirect:/admin/cache/hot-items";
         }
-        hotItemCacheService.rebuildCacheFromMongo();
-        redirectAttributes.addFlashAttribute("successMsg", "Đã tạo lại cache từ MongoDB.");
+        boolean result = hotItemCacheService.rebuildCacheFromMongo();
+        if (result) {
+            redirectAttributes.addFlashAttribute("successMsg", "Đã tạo lại cache từ MongoDB.");
+        } else {
+            redirectAttributes.addFlashAttribute("errorMsg", "Tạo lại cache thất bại do lỗi MongoDB hoặc Redis.");
+        }
         return "redirect:/admin/cache/hot-items";
     }
 }

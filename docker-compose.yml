@@ -22,29 +22,33 @@ services:
     networks:
       - rpg_network
 
-  # Redis Service - Chưa triển khai trong giai đoạn này
+  # Redis Service - Cache vật phẩm phổ biến
   redis:
-    image: redis:7.0-alpine
+    image: redis:7-alpine
     ports:
-      - "6379:6379"
-    command: redis-server --requirepass ${REDIS_PASSWORD:-redispassword}
+      - "6380:6379"
     volumes:
       - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
     restart: unless-stopped
     networks:
       - rpg_network
-    profiles:
-      - full
 
-  # Cassandra Service - Chưa triển khai trong giai đoạn này
+  # Cassandra Service - Log Hoạt Động
   cassandra:
     image: cassandra:4.1
     ports:
-      - "9042:9042"
+      - "9043:9042"
     environment:
       CASSANDRA_CLUSTER_NAME: "RPGCluster"
       CASSANDRA_DC: "datacenter1"
       CASSANDRA_RACK: "rack1"
+      CASSANDRA_ENDPOINT_SNITCH: "GossipingPropertyFileSnitch"
       CASSANDRA_USER: ${CASSANDRA_USER:-cassandra}
       CASSANDRA_PASSWORD: ${CASSANDRA_PASSWORD:-cassandra}
     volumes:
@@ -54,11 +58,10 @@ services:
       interval: 30s
       timeout: 10s
       retries: 5
+      start_period: 60s
     restart: unless-stopped
     networks:
       - rpg_network
-    profiles:
-      - full
 
   # Neo4j Service - Chưa triển khai trong giai đoạn này
   neo4j:

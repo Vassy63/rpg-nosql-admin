@@ -26,26 +26,35 @@ public class LogController {
     @GetMapping
     public String logs(Model model,
                        @RequestParam(required = false) String playerId,
-                       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate tuNgay,
-                       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate denNgay,
+                       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate activityDate,
                        @RequestParam(required = false) String actionType) {
-        List<PlayerActivityLog> logs;
-        if (playerId != null && !playerId.isEmpty()) {
-            if (tuNgay != null && denNgay != null) {
-                logs = playerActivityLogService.findByPlayerIdAndDateRange(playerId, tuNgay, denNgay);
-            } else if (tuNgay != null) {
-                logs = playerActivityLogService.findByPlayerIdAndDate(playerId, tuNgay);
-            } else {
-                logs = playerActivityLogService.findByPlayerId(playerId, 100);
-            }
-        } else {
-            logs = playerActivityLogService.findByPlayerId("", 0);
+        List<PlayerActivityLog> logs = null;
+        String errorMessage = null;
+
+        if (playerId != null && !playerId.isEmpty() && activityDate != null) {
+            logs = playerActivityLogService.findByPlayerIdAndDate(playerId, activityDate);
+        } else if (playerId != null && !playerId.isEmpty()) {
+            errorMessage = "Vui lòng chọn Ngày để tra cứu (Cassandra yêu cầu Partition Key).";
+        }
+
+        // Application-side filtering for actionType
+        if (logs != null && actionType != null && !actionType.isEmpty()) {
+            logs = logs.stream()
+                    .filter(log -> actionType.equals(log.getActionType()))
+                    .toList();
+        }
+
+        if (logs == null) {
+            logs = java.util.Collections.emptyList();
+        }
+
+        if (errorMessage != null) {
+            model.addAttribute("errorMessage", errorMessage);
         }
         model.addAttribute("logs", logs);
         model.addAttribute("dbAvailable", playerActivityLogService.isDatabaseAvailable());
         model.addAttribute("playerId", playerId);
-        model.addAttribute("tuNgay", tuNgay);
-        model.addAttribute("denNgay", denNgay);
+        model.addAttribute("activityDate", activityDate);
         model.addAttribute("actionType", actionType);
         model.addAttribute("pageTitle", "Log Hoạt động");
         model.addAttribute("activePage", "logs");
