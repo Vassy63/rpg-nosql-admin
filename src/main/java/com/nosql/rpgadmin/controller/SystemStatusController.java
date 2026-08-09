@@ -46,24 +46,24 @@ public class SystemStatusController {
                 .springBootVersion(buildProperties.map(BuildProperties::getVersion).orElse("3.3.5"))
                 .appVersion("1.0.0")
                 .uptimeSeconds(uptimeSec)
-                // MongoDB - không hiển thị password hay connection string
+                // MongoDB
                 .mongoStatus(databaseHealthService.getMongoStatus())
-                .mongoHost("Không cấu hình")
-                .mongoPort("27017")
-                .mongoDatabase("Không cấu hình")
+                .mongoHost("localhost")
+                .mongoPort("27018")
+                .mongoDatabase(environment.getProperty("spring.data.mongodb.database", "Không cấu hình"))
                 // Redis
                 .redisStatus(databaseHealthService.getRedisStatus())
-                .redisHost("Không cấu hình")
-                .redisPort("6379")
+                .redisHost(environment.getProperty("spring.data.redis.host", "localhost"))
+                .redisPort(environment.getProperty("spring.data.redis.port", "6380"))
                 // Cassandra
                 .cassandraStatus(databaseHealthService.getCassandraStatus())
-                .cassandraContactPoints("Không cấu hình")
-                .cassandraPort("9042")
-                .cassandraKeyspace("Không cấu hình")
+                .cassandraContactPoints(environment.getProperty("spring.cassandra.contact-points", "localhost"))
+                .cassandraPort(environment.getProperty("spring.cassandra.port", "9043"))
+                .cassandraKeyspace(environment.getProperty("spring.cassandra.keyspace-name", "Không cấu hình"))
                 // Neo4j
                 .neo4jStatus(databaseHealthService.getNeo4jStatus())
-                .neo4jHost("Không cấu hình")
-                .neo4jPort("7687")
+                .neo4jHost("localhost")
+                .neo4jPort("7688")
                 .build();
 
         model.addAttribute("status", status);
