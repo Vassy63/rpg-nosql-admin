@@ -44,3 +44,7 @@ docker exec rpg-nosql-admin-redis-1 redis-cli ZADD leaderboard:recharge:current 
 
 Kiểm tra lại:
 docker exec rpg-nosql-admin-redis-1 redis-cli ZREVRANGE leaderboard:boss:current 0 -1 WITHSCORES
+docker start rpg-nosql-admin-redis-1
+docker exec -it rpg-nosql-admin-redis-1 redis-cli ZREVRANGE leaderboard:boss:current 0 -1 WITHSCORES
+docker exec -it rpg-nosql-admin-redis-1 redis-cli ZADD leaderboard:boss:current 4250 "TK001" 3980 "TK002" 3710 "TK004" 3520 "TK005" 3200 "TK006" 2850 "TK007" 1640 "TK003"
+docker exec -it rpg-nosql-admin-redis-1 redis-cli ZADD leaderboard:recharge:current 850000 "TK005" 720000 "TK001" 650000 "TK004" 520000 "TK006" 480000 "TK002" 310000 "TK007" 120000 "TK003"
