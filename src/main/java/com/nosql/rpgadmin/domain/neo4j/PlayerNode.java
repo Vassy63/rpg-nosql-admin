@@ -4,23 +4,34 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.data.neo4j.core.schema.Id;
+import org.springframework.data.neo4j.core.schema.Node;
+import org.springframework.data.neo4j.core.schema.Relationship;
 
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Domain model cho Node Player trong Neo4j.
- * Relationships: FRIEND_WITH, MEMBER_OF, PLAYED_WITH, PLAYS_CLASS
+ * Relationships: FRIEND_WITH, HAS_CLASS
  */
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Node("Player")
 public class PlayerNode {
 
+    @Id
     private String playerId;
     private String playerName;
+    private Integer level;
     private String maClass;
-    private List<String> friendIds;
-    private String guildId;
-    private List<String> playedWithIds;
+
+    @Relationship(type = "HAS_CLASS", direction = Relationship.Direction.OUTGOING)
+    private ClassNode characterClass;
+
+    @Builder.Default
+    @Relationship(type = "FRIEND_WITH", direction = Relationship.Direction.OUTGOING)
+    private Set<PlayerNode> friends = new HashSet<>();
 }

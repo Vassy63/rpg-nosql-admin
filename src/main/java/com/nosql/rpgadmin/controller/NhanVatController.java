@@ -92,7 +92,7 @@ public class NhanVatController {
         }
         if (result.hasErrors()) {
             model.addAttribute("classes", classNhanVatService.findAll());
-            model.addAttribute("dbAvailable", false);
+            model.addAttribute("dbAvailable", nhanVatService.isDatabaseAvailable());
             model.addAttribute("pageTitle", "Thêm Nhân vật");
             model.addAttribute("activePage", "nhanvat");
             return "nhanvat/form";
@@ -136,7 +136,7 @@ public class NhanVatController {
         }
         if (result.hasErrors()) {
             model.addAttribute("classes", classNhanVatService.findAll());
-            model.addAttribute("dbAvailable", false);
+            model.addAttribute("dbAvailable", nhanVatService.isDatabaseAvailable());
             model.addAttribute("pageTitle", "Sửa Nhân vật");
             model.addAttribute("activePage", "nhanvat");
             return "nhanvat/form";

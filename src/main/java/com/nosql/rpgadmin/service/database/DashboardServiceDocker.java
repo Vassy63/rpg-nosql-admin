@@ -1,11 +1,7 @@
 package com.nosql.rpgadmin.service.database;
 
 import com.nosql.rpgadmin.dto.*;
-import com.nosql.rpgadmin.service.port.DashboardProvider;
-import com.nosql.rpgadmin.service.port.DashboardService;
-import com.nosql.rpgadmin.service.port.DatabaseHealthService;
-import com.nosql.rpgadmin.service.port.GiaoDichService;
-import com.nosql.rpgadmin.service.port.VatPhamService;
+import com.nosql.rpgadmin.service.port.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Profile;
@@ -27,17 +23,26 @@ import java.util.Map;
 @Profile("docker")
 public class DashboardServiceDocker implements DashboardService {
 
+    private final TaiKhoanService taiKhoanService;
+    private final NhanVatService nhanVatService;
+    private final ClassNhanVatService classNhanVatService;
     private final VatPhamService vatPhamService;
     private final GiaoDichService giaoDichService;
     private final DatabaseHealthService databaseHealthService;
     private final Environment environment;
     private final ObjectProvider<DashboardProvider> dashboardProviders;
 
-    public DashboardServiceDocker(VatPhamService vatPhamService,
+    public DashboardServiceDocker(TaiKhoanService taiKhoanService,
+                                  NhanVatService nhanVatService,
+                                  ClassNhanVatService classNhanVatService,
+                                  VatPhamService vatPhamService,
                                   GiaoDichService giaoDichService,
                                   DatabaseHealthService databaseHealthService,
                                   Environment environment,
                                   ObjectProvider<DashboardProvider> dashboardProviders) {
+        this.taiKhoanService = taiKhoanService;
+        this.nhanVatService = nhanVatService;
+        this.classNhanVatService = classNhanVatService;
         this.vatPhamService = vatPhamService;
         this.giaoDichService = giaoDichService;
         this.databaseHealthService = databaseHealthService;
@@ -64,13 +69,36 @@ public class DashboardServiceDocker implements DashboardService {
                 .tongSoGiaoDich(0)
                 .build();
 
+        DashboardChartDto accountStatusChart = new DashboardChartDto(Collections.emptyList(), Collections.emptyList());
         DashboardChartDto rarityChart = new DashboardChartDto(Collections.emptyList(), Collections.emptyList());
         DashboardChartDto typeChart = new DashboardChartDto(Collections.emptyList(), Collections.emptyList());
         List<PopularItemDto> topItems = Collections.emptyList();
 
         if (isMongoConnected) {
             try {
-                // Thống kê tổng số
+                // Thống kê tài khoản
+                long tongTk = taiKhoanService.count();
+                long activeTk = taiKhoanService.countByTrangThai("active");
+                long inactiveTk = taiKhoanService.countByTrangThai("inactive");
+                long bannedTk = taiKhoanService.countByTrangThai("banned");
+
+                stats.setTongSoTaiKhoan(tongTk);
+                stats.setTaiKhoanActive(activeTk);
+                stats.setTaiKhoanInactive(inactiveTk);
+                stats.setTaiKhoanBanned(bannedTk);
+
+                if (tongTk > 0) {
+                    accountStatusChart = new DashboardChartDto(
+                            List.of("Active", "Inactive", "Banned"),
+                            List.of(activeTk, inactiveTk, bannedTk)
+                    );
+                }
+
+                // Thống kê nhân vật & class
+                stats.setTongSoNhanVat(nhanVatService.count());
+                stats.setTongSoClass(classNhanVatService.count());
+
+                // Thống kê vật phẩm & giao dịch
                 stats.setTongSoVatPham(vatPhamService.count());
                 stats.setTongSoGiaoDich(giaoDichService.count());
 
@@ -87,25 +115,23 @@ public class DashboardServiceDocker implements DashboardService {
 
             } catch (Exception e) {
                 log.error("Lỗi khi lấy dữ liệu dashboard từ MongoDB", e);
-                // Fallback nhẹ nhàng
             }
         }
 
         DashboardViewDto viewDto = DashboardViewDto.builder()
                 .stats(stats)
-                .accountsImplemented(false)
+                .accountsImplemented(true)
                 .mongoStatus(mongoStatus)
                 .redisStatus(databaseHealthService.getRedisStatus())
                 .cassandraStatus(databaseHealthService.getCassandraStatus())
                 .neo4jStatus(databaseHealthService.getNeo4jStatus())
                 .activeProfile(activeProfile)
-                .accountStatusChart(new DashboardChartDto(Collections.emptyList(), Collections.emptyList()))
+                .accountStatusChart(accountStatusChart)
                 .itemRarityChart(rarityChart)
                 .transactionTypeChart(typeChart)
                 .topItems(topItems)
                 .build();
 
-        // Cho phép các provider khác (nếu có sau này) chèn thêm số liệu vào viewDto
         dashboardProviders.forEach(provider -> {
             try {
                 provider.populateDashboard(viewDto);

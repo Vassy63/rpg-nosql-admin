@@ -45,17 +45,24 @@ public class TuiDoMongoService implements TuiDoService {
     @Override
     public Optional<TuiDoDto> findByMaTaiKhoan(String maTaiKhoan) {
         try {
-            Optional<TuiDo> optTuiDo = tuiDoRepository.findByMaTaiKhoan(maTaiKhoan);
-            if (optTuiDo.isEmpty() || optTuiDo.get().getItems() == null || optTuiDo.get().getItems().isEmpty()) {
+            List<TuiDoItem> items = tuiDoRepository.findByMaTaiKhoan(maTaiKhoan);
+            if (items == null || items.isEmpty()) {
                 return Optional.empty();
             }
-            TuiDo tuiDo = optTuiDo.get();
-            List<TuiDoItem> items = tuiDo.getItems();
-            
+
+            LocalDateTime capNhatLanCuoi = items.stream()
+                    .map(TuiDoItem::getCapNhatLanCuoi)
+                    .filter(java.util.Objects::nonNull)
+                    .max(LocalDateTime::compareTo)
+                    .orElse(null);
+
+            String maTuiDo = items.get(0).getMaTuiDo();
+
             TuiDoDto dto = TuiDoDto.builder()
                     .maTaiKhoan(maTaiKhoan)
+                    .maTuiDo(maTuiDo)
                     .items(items.stream().map(this::toItemDto).collect(Collectors.toList()))
-                    .capNhatLanCuoi(tuiDo.getCapNhatLanCuoi())
+                    .capNhatLanCuoi(capNhatLanCuoi)
                     .tongSoVatPham(items.stream().mapToInt(i -> i.getSoLuong() == null ? 0 : i.getSoLuong()).sum())
                     .tongSoDangTrangBi((int) items.stream().filter(i -> Boolean.TRUE.equals(i.getDangTrangBi())).count())
                     .build();
@@ -69,21 +76,17 @@ public class TuiDoMongoService implements TuiDoService {
     @Override
     public boolean addItem(String maTaiKhoan, String maVatPham, int soLuong) {
         try {
-            TuiDo tuiDo = tuiDoRepository.findByMaTaiKhoan(maTaiKhoan).orElse(new TuiDo());
-            if (tuiDo.getMaTaiKhoan() == null) {
-                tuiDo.setMaTaiKhoan(maTaiKhoan);
-                tuiDo.setItems(new java.util.ArrayList<>());
-            }
-            if (tuiDo.getItems() == null) {
-                tuiDo.setItems(new java.util.ArrayList<>());
-            }
-
-            Optional<TuiDoItem> existing = tuiDo.getItems().stream().filter(i -> i.getMaVatPham().equals(maVatPham)).findFirst();
+            Optional<TuiDoItem> existing = tuiDoRepository.findByMaTaiKhoanAndMaVatPham(maTaiKhoan, maVatPham);
             if (existing.isPresent()) {
-                existing.get().setSoLuong((existing.get().getSoLuong() == null ? 0 : existing.get().getSoLuong()) + soLuong);
-                existing.get().setCapNhatLanCuoi(LocalDateTime.now());
+                TuiDoItem item = existing.get();
+                item.setSoLuong((item.getSoLuong() == null ? 0 : item.getSoLuong()) + soLuong);
+                item.setCapNhatLanCuoi(LocalDateTime.now());
+                tuiDoRepository.save(item);
             } else {
+                List<TuiDoItem> existingItems = tuiDoRepository.findByMaTaiKhoan(maTaiKhoan);
+                String maTuiDo = existingItems.isEmpty() ? "TD_" + maTaiKhoan : existingItems.get(0).getMaTuiDo();
                 TuiDoItem item = TuiDoItem.builder()
+                        .maTuiDo(maTuiDo)
                         .maTaiKhoan(maTaiKhoan)
                         .maVatPham(maVatPham)
                         .soLuong(soLuong)
@@ -91,10 +94,8 @@ public class TuiDoMongoService implements TuiDoService {
                         .ngayNhan(LocalDateTime.now())
                         .capNhatLanCuoi(LocalDateTime.now())
                         .build();
-                tuiDo.getItems().add(item);
+                tuiDoRepository.save(item);
             }
-            tuiDo.setCapNhatLanCuoi(LocalDateTime.now());
-            tuiDoRepository.save(tuiDo);
             return true;
         } catch (Exception e) {
             log.error("Lỗi thêm item vào TuiDo", e);
@@ -105,20 +106,17 @@ public class TuiDoMongoService implements TuiDoService {
     @Override
     public boolean updateItemQuantity(String maTaiKhoan, String maVatPham, int soLuong) {
         try {
-            Optional<TuiDo> optTuiDo = tuiDoRepository.findByMaTaiKhoan(maTaiKhoan);
-            if (optTuiDo.isEmpty() || optTuiDo.get().getItems() == null) return false;
-            
-            TuiDo tuiDo = optTuiDo.get();
-            Optional<TuiDoItem> existing = tuiDo.getItems().stream().filter(i -> i.getMaVatPham().equals(maVatPham)).findFirst();
+            Optional<TuiDoItem> existing = tuiDoRepository.findByMaTaiKhoanAndMaVatPham(maTaiKhoan, maVatPham);
             if (existing.isPresent()) {
-                existing.get().setSoLuong(soLuong);
-                existing.get().setCapNhatLanCuoi(LocalDateTime.now());
-                tuiDo.setCapNhatLanCuoi(LocalDateTime.now());
-                tuiDoRepository.save(tuiDo);
+                TuiDoItem item = existing.get();
+                item.setSoLuong(soLuong);
+                item.setCapNhatLanCuoi(LocalDateTime.now());
+                tuiDoRepository.save(item);
                 return true;
             }
             return false;
         } catch (Exception e) {
+            log.error("Lỗi cập nhật số lượng item", e);
             return false;
         }
     }
@@ -126,21 +124,18 @@ public class TuiDoMongoService implements TuiDoService {
     @Override
     public boolean equipItem(String maTaiKhoan, String maVatPham, String maNhanVat) {
         try {
-            Optional<TuiDo> optTuiDo = tuiDoRepository.findByMaTaiKhoan(maTaiKhoan);
-            if (optTuiDo.isEmpty() || optTuiDo.get().getItems() == null) return false;
-            
-            TuiDo tuiDo = optTuiDo.get();
-            Optional<TuiDoItem> existing = tuiDo.getItems().stream().filter(i -> i.getMaVatPham().equals(maVatPham)).findFirst();
+            Optional<TuiDoItem> existing = tuiDoRepository.findByMaTaiKhoanAndMaVatPham(maTaiKhoan, maVatPham);
             if (existing.isPresent()) {
-                existing.get().setMaNhanVat(maNhanVat);
-                existing.get().setDangTrangBi(true);
-                existing.get().setCapNhatLanCuoi(LocalDateTime.now());
-                tuiDo.setCapNhatLanCuoi(LocalDateTime.now());
-                tuiDoRepository.save(tuiDo);
+                TuiDoItem item = existing.get();
+                item.setMaNhanVat(maNhanVat);
+                item.setDangTrangBi(true);
+                item.setCapNhatLanCuoi(LocalDateTime.now());
+                tuiDoRepository.save(item);
                 return true;
             }
             return false;
         } catch (Exception e) {
+            log.error("Lỗi trang bị item", e);
             return false;
         }
     }
@@ -148,21 +143,18 @@ public class TuiDoMongoService implements TuiDoService {
     @Override
     public boolean unequipItem(String maTaiKhoan, String maVatPham) {
         try {
-            Optional<TuiDo> optTuiDo = tuiDoRepository.findByMaTaiKhoan(maTaiKhoan);
-            if (optTuiDo.isEmpty() || optTuiDo.get().getItems() == null) return false;
-            
-            TuiDo tuiDo = optTuiDo.get();
-            Optional<TuiDoItem> existing = tuiDo.getItems().stream().filter(i -> i.getMaVatPham().equals(maVatPham)).findFirst();
+            Optional<TuiDoItem> existing = tuiDoRepository.findByMaTaiKhoanAndMaVatPham(maTaiKhoan, maVatPham);
             if (existing.isPresent()) {
-                existing.get().setMaNhanVat(null);
-                existing.get().setDangTrangBi(false);
-                existing.get().setCapNhatLanCuoi(LocalDateTime.now());
-                tuiDo.setCapNhatLanCuoi(LocalDateTime.now());
-                tuiDoRepository.save(tuiDo);
+                TuiDoItem item = existing.get();
+                item.setMaNhanVat(null);
+                item.setDangTrangBi(false);
+                item.setCapNhatLanCuoi(LocalDateTime.now());
+                tuiDoRepository.save(item);
                 return true;
             }
             return false;
         } catch (Exception e) {
+            log.error("Lỗi gỡ trang bị item", e);
             return false;
         }
     }
@@ -170,18 +162,14 @@ public class TuiDoMongoService implements TuiDoService {
     @Override
     public boolean removeItem(String maTaiKhoan, String maVatPham) {
         try {
-            Optional<TuiDo> optTuiDo = tuiDoRepository.findByMaTaiKhoan(maTaiKhoan);
-            if (optTuiDo.isEmpty() || optTuiDo.get().getItems() == null) return false;
-            
-            TuiDo tuiDo = optTuiDo.get();
-            boolean removed = tuiDo.getItems().removeIf(i -> i.getMaVatPham().equals(maVatPham));
-            if (removed) {
-                tuiDo.setCapNhatLanCuoi(LocalDateTime.now());
-                tuiDoRepository.save(tuiDo);
+            Optional<TuiDoItem> existing = tuiDoRepository.findByMaTaiKhoanAndMaVatPham(maTaiKhoan, maVatPham);
+            if (existing.isPresent()) {
+                tuiDoRepository.delete(existing.get());
                 return true;
             }
             return false;
         } catch (Exception e) {
+            log.error("Lỗi xóa item khỏi TuiDo", e);
             return false;
         }
     }
@@ -198,7 +186,7 @@ public class TuiDoMongoService implements TuiDoService {
     }
 
     private TuiDoItemDto toItemDto(TuiDoItem entity) {
-        String tenVatPham = vatPhamRepository.findById(entity.getMaVatPham())
+        String tenVatPham = vatPhamRepository.findByMaVatPham(entity.getMaVatPham())
                 .map(vp -> vp.getTenVatPham())
                 .orElse(entity.getMaVatPham());
                 

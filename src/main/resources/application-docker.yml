@@ -5,9 +5,9 @@
 spring:
   data:
     mongodb:
-      uri: ${MONGODB_URI}
-      database: ${MONGODB_DATABASE:rpg_nosql}
-      auto-index-creation: true
+        uri: ${MONGODB_URI:mongodb://root:rootpassword@localhost:27018/rpg_nosql?authSource=admin}
+        database: ${MONGODB_DATABASE:rpg_nosql}
+        auto-index-creation: true
     redis:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6380}
@@ -19,12 +19,13 @@ spring:
     local-datacenter: ${CASSANDRA_LOCAL_DATACENTER:datacenter1}
     username: ${CASSANDRA_USER:cassandra}
     password: ${CASSANDRA_PASSWORD:cassandra}
+  neo4j:
+    uri: ${NEO4J_URI:bolt://localhost:7687}
+    authentication:
+      username: ${NEO4J_USER:neo4j}
+      password: ${NEO4J_PASSWORD:neo4jpassword}
   autoconfigure:
-    exclude:
-      # Neo4j - chưa triển khai
-      - org.springframework.boot.autoconfigure.neo4j.Neo4jAutoConfiguration
-      - org.springframework.boot.autoconfigure.data.neo4j.Neo4jDataAutoConfiguration
-      - org.springframework.boot.autoconfigure.data.neo4j.Neo4jRepositoriesAutoConfiguration
+    exclude: []
 
 app:
   mode: docker
@@ -36,9 +37,10 @@ app:
     cassandra:
       enabled: true
     neo4j:
-      enabled: false
+      enabled: true
 
 logging:
   level:
     com.nosql.rpgadmin: DEBUG
     org.springframework.data.mongodb: INFO
+    org.springframework.data.neo4j: INFO

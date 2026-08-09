@@ -14,9 +14,18 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class RecommendationDto {
 
-    private String ma; // playerId hoặc guildId
-    private String ten; // tên người chơi hoặc tên guild
-    private Double diemPhuHop;
-    private String lyDoGoiY;
-    private String loai; // PLAYER | GUILD
+    private String targetId;      // playerId hoặc guildId
+    private String targetName;    // tên người chơi hoặc tên guild
+    private String className;     // tên class
+    private Double score;         // điểm phù hợp (0-10)
+    private String reason;        // lý do gợi ý
+    private String type;          // "PLAYER" hoặc "GUILD"
+
+    // Helper alias methods for legacy callers
+    public String getMa() { return targetId; }
+    public String getTen() { return targetName; }
+    public Double getDiemPhuHop() { return score; }
+    public String getLyDoGoiY() { return reason; }
+    public String getLoai() { return type; }
 }
+

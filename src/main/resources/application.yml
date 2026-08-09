@@ -1,9 +1,8 @@
-# Trích xuất từ application-ui.yml
 spring:
-  autoconfigure:
-    exclude:
-      - org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration
-      # ...
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://root:rootpassword@localhost:27018/rpg_nosql?authSource=admin}
+      database: ${MONGODB_DATABASE:rpg_nosql}
 app:
   database:
     mongodb:

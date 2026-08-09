@@ -80,7 +80,7 @@ public class TaiKhoanController {
             return "redirect:/admin/taikhoan";
         }
         if (result.hasErrors()) {
-            model.addAttribute("dbAvailable", false);
+            model.addAttribute("dbAvailable", taiKhoanService.isDatabaseAvailable());
             model.addAttribute("pageTitle", "Thêm Tài khoản");
             model.addAttribute("activePage", "taikhoan");
             return "taikhoan/form";
@@ -119,7 +119,7 @@ public class TaiKhoanController {
             return "redirect:/admin/taikhoan";
         }
         if (result.hasErrors()) {
-            model.addAttribute("dbAvailable", false);
+            model.addAttribute("dbAvailable", taiKhoanService.isDatabaseAvailable());
             model.addAttribute("pageTitle", "Sửa Tài khoản");
             model.addAttribute("activePage", "taikhoan");
             return "taikhoan/form";

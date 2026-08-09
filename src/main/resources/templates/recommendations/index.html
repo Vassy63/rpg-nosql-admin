@@ -72,28 +72,34 @@
                                 </div>
                                 <div th:if="${friendRecommendations != null and !friendRecommendations.isEmpty()}" class="table-responsive">
                                     <table class="table table-hover table-rpg mb-0">
-                                        <thead>
-                                        <tr>
-                                            <th>Người chơi</th><th>ID</th><th>Lý do gợi ý</th><th>Độ phù hợp (Điểm)</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        <tr th:each="rec : ${friendRecommendations}">
-                                            <td th:text="${rec.targetName}">Name</td>
-                                            <td><code th:text="${rec.targetId}">-</code></td>
-                                            <td th:text="${rec.reason}">Lý do</td>
-                                            <td>
-                                                <div class="d-flex align-items-center">
-                                                    <div class="progress flex-grow-1 me-2 bg-dark" style="height: 8px;">
-                                                        <div class="progress-bar bg-info" role="progressbar"
-                                                             th:style="'width: ' + ${rec.score * 10} + '%'"
-                                                             aria-valuenow="${rec.score}" aria-valuemin="0" aria-valuemax="10"></div>
-                                                    </div>
-                                                    <span class="small" th:text="${rec.score}">0</span>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        </tbody>
+                                         <thead>
+                                         <tr>
+                                             <th>Người chơi</th><th>ID</th><th>Class</th><th>Lý do gợi ý</th><th>Độ phù hợp (Điểm)</th><th class="text-end">Thao tác</th>
+                                         </tr>
+                                         </thead>
+                                         <tbody>
+                                         <tr th:each="rec : ${friendRecommendations}">
+                                             <td th:text="${rec.targetName}">Name</td>
+                                             <td><code th:text="${rec.targetId}">-</code></td>
+                                             <td th:text="${rec.className}">Class</td>
+                                             <td th:text="${rec.reason}">Lý do</td>
+                                             <td>
+                                                 <div class="d-flex align-items-center">
+                                                     <div class="progress flex-grow-1 me-2 bg-dark" style="height: 8px;">
+                                                         <div class="progress-bar bg-info" role="progressbar"
+                                                              th:style="'width: ' + ${rec.score * 10} + '%'"
+                                                              aria-valuenow="${rec.score}" aria-valuemin="0" aria-valuemax="10"></div>
+                                                     </div>
+                                                     <span class="small" th:text="${rec.score}">0</span>
+                                                 </div>
+                                             </td>
+                                             <td class="text-end">
+                                                 <button class="btn btn-sm btn-outline-primary" onclick="alert('Đã gửi lời mời kết bạn!')">
+                                                     <i class="bi bi-person-plus-fill me-1"></i>Kết bạn
+                                                 </button>
+                                             </td>
+                                         </tr>
+                                         </tbody>
                                     </table>
                                 </div>
                             </div>

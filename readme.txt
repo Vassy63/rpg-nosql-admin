@@ -5,6 +5,8 @@ lệnh để xóa database
 docker-compose down -v
 lệnh để dựng lại database mới 
 docker-compose up -d
+docker-compose --profile full up -d
+
 xóa dữ liệu build cũ của java
 mvn clean 
 mvn clean package

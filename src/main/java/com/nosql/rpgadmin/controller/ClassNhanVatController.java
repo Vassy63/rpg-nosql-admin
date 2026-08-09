@@ -62,7 +62,7 @@ public class ClassNhanVatController {
             return "redirect:/admin/classes";
         }
         if (result.hasErrors()) {
-            model.addAttribute("dbAvailable", false);
+            model.addAttribute("dbAvailable", classNhanVatService.isDatabaseAvailable());
             model.addAttribute("pageTitle", "Thêm Class");
             model.addAttribute("activePage", "classes");
             return "classnhanvat/form";
@@ -97,7 +97,7 @@ public class ClassNhanVatController {
             return "redirect:/admin/classes";
         }
         if (result.hasErrors()) {
-            model.addAttribute("dbAvailable", false);
+            model.addAttribute("dbAvailable", classNhanVatService.isDatabaseAvailable());
             model.addAttribute("pageTitle", "Sửa Class");
             model.addAttribute("activePage", "classes");
             return "classnhanvat/form";
