@@ -5,6 +5,10 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
+
 import java.time.LocalDateTime;
 
 /**
@@ -15,10 +19,14 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Document(collection = "taikhoan")
 public class TaiKhoan {
 
+    @Id
     private String id;
+    @Indexed(unique = true)
     private String maTaiKhoan;
+    @Indexed
     private String tenDangNhap;
     private String email;
     // Không hiển thị matKhauHash trên giao diện

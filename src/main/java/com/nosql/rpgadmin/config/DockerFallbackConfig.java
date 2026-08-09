@@ -47,27 +47,6 @@ public class DockerFallbackConfig {
         return new RecommendationServiceUnavailable();
     }
 
-    @Bean
-    @ConditionalOnMissingBean(TaiKhoanService.class)
-    public TaiKhoanService taiKhoanService() {
-        return new TaiKhoanServiceUnavailable();
-    }
-
-    @Bean
-    @ConditionalOnMissingBean(NhanVatService.class)
-    public NhanVatService nhanVatService() {
-        return new NhanVatServiceUnavailable();
-    }
-
-    @Bean
-    @ConditionalOnMissingBean(ClassNhanVatService.class)
-    public ClassNhanVatService classNhanVatService() {
-        return new ClassNhanVatServiceUnavailable();
-    }
-
-    @Bean
-    @ConditionalOnMissingBean(TuiDoService.class)
-    public TuiDoService tuiDoService() {
-        return new TuiDoServiceUnavailable();
-    }
+    // Removed fallback beans for TaiKhoanService, NhanVatService, ClassNhanVatService, TuiDoService
+    // because they are now fully implemented with MongoDB in the docker profile.
 }
