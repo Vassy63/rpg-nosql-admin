@@ -32,17 +32,26 @@ public class DashboardServiceDocker implements DashboardService {
     private final DatabaseHealthService databaseHealthService;
     private final Environment environment;
     private final ObjectProvider<DashboardProvider> dashboardProviders;
+    private final com.nosql.rpgadmin.service.port.TaiKhoanService taiKhoanService;
+    private final com.nosql.rpgadmin.service.port.NhanVatService nhanVatService;
+    private final com.nosql.rpgadmin.service.port.ClassNhanVatService classNhanVatService;
 
     public DashboardServiceDocker(VatPhamService vatPhamService,
                                   GiaoDichService giaoDichService,
                                   DatabaseHealthService databaseHealthService,
                                   Environment environment,
-                                  ObjectProvider<DashboardProvider> dashboardProviders) {
+                                  ObjectProvider<DashboardProvider> dashboardProviders,
+                                  com.nosql.rpgadmin.service.port.TaiKhoanService taiKhoanService,
+                                  com.nosql.rpgadmin.service.port.NhanVatService nhanVatService,
+                                  com.nosql.rpgadmin.service.port.ClassNhanVatService classNhanVatService) {
         this.vatPhamService = vatPhamService;
         this.giaoDichService = giaoDichService;
         this.databaseHealthService = databaseHealthService;
         this.environment = environment;
         this.dashboardProviders = dashboardProviders;
+        this.taiKhoanService = taiKhoanService;
+        this.nhanVatService = nhanVatService;
+        this.classNhanVatService = classNhanVatService;
     }
 
     @Override
@@ -68,9 +77,29 @@ public class DashboardServiceDocker implements DashboardService {
         DashboardChartDto typeChart = new DashboardChartDto(Collections.emptyList(), Collections.emptyList());
         List<PopularItemDto> topItems = Collections.emptyList();
 
+        DashboardChartDto accountStatusChart = new DashboardChartDto(Collections.emptyList(), Collections.emptyList());
+
         if (isMongoConnected) {
             try {
-                // Thống kê tổng số
+                // Thống kê tổng số tài khoản, nhân vật, class
+                long totalAccounts = taiKhoanService.count();
+                long activeAccounts = taiKhoanService.countByTrangThai("active");
+                long inactiveAccounts = taiKhoanService.countByTrangThai("inactive");
+                long bannedAccounts = taiKhoanService.countByTrangThai("banned");
+                
+                stats.setTongSoTaiKhoan((int) totalAccounts);
+                stats.setTaiKhoanActive((int) activeAccounts);
+                stats.setTaiKhoanInactive((int) inactiveAccounts);
+                stats.setTaiKhoanBanned((int) bannedAccounts);
+                stats.setTongSoNhanVat((int) nhanVatService.count());
+                stats.setTongSoClass((int) classNhanVatService.count());
+                
+                accountStatusChart = new DashboardChartDto(
+                        List.of("Đang hoạt động", "Không hoạt động", "Bị cấm"),
+                        List.of(activeAccounts, inactiveAccounts, bannedAccounts)
+                );
+
+                // Thống kê tổng số vật phẩm, giao dịch
                 stats.setTongSoVatPham(vatPhamService.count());
                 stats.setTongSoGiaoDich(giaoDichService.count());
 
@@ -93,13 +122,13 @@ public class DashboardServiceDocker implements DashboardService {
 
         DashboardViewDto viewDto = DashboardViewDto.builder()
                 .stats(stats)
-                .accountsImplemented(false)
+                .accountsImplemented(true)
                 .mongoStatus(mongoStatus)
                 .redisStatus(databaseHealthService.getRedisStatus())
                 .cassandraStatus(databaseHealthService.getCassandraStatus())
                 .neo4jStatus(databaseHealthService.getNeo4jStatus())
                 .activeProfile(activeProfile)
-                .accountStatusChart(new DashboardChartDto(Collections.emptyList(), Collections.emptyList()))
+                .accountStatusChart(accountStatusChart)
                 .itemRarityChart(rarityChart)
                 .transactionTypeChart(typeChart)
                 .topItems(topItems)
