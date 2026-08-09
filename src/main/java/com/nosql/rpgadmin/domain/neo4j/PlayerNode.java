@@ -4,23 +4,21 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.data.neo4j.core.schema.Id;
+import org.springframework.data.neo4j.core.schema.Node;
+import org.springframework.data.neo4j.core.schema.Relationship;
 
 import java.util.List;
 
-/**
- * Domain model cho Node Player trong Neo4j.
- * Relationships: FRIEND_WITH, MEMBER_OF, PLAYED_WITH, PLAYS_CLASS
- */
+@Node("Player")
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class PlayerNode {
-
+    @Id
     private String playerId;
-    private String playerName;
-    private String maClass;
-    private List<String> friendIds;
-    private String guildId;
-    private List<String> playedWithIds;
+
+    @Relationship(type = "OWNS", direction = Relationship.Direction.OUTGOING)
+    private List<CharacterNode> characters;
 }

@@ -24,13 +24,7 @@ import org.springframework.boot.autoconfigure.neo4j.Neo4jAutoConfiguration;
  *   - Service MongoDB thật được load (@Profile("docker"))
  */
     // Neo4j - chưa triển khai
-@SpringBootApplication(exclude = {
-    Neo4jAutoConfiguration.class,
-    Neo4jDataAutoConfiguration.class,
-    Neo4jRepositoriesAutoConfiguration.class
-    // MongoDB KHÔNG exclude ở đây - để profile docker kết nối được
-    // Profile ui sẽ tự exclude MongoDB qua application-ui.yml
-})
+@SpringBootApplication
 public class RpgNoSqlAdminApplication {
 
     public static void main(String[] args) {

@@ -98,17 +98,10 @@
 
             <li class="nav-section-label">Neo4j</li>
 
-            <li th:class="${activePage == 'social' ? 'nav-item active' : 'nav-item'}">
-                <a th:href="@{/admin/social}" class="nav-link" id="nav-social">
-                    <i class="bi bi-diagram-3"></i>
-                    <span>Bạn bè &amp; Guild</span>
-                </a>
-            </li>
-
-            <li th:class="${activePage == 'recommendations' ? 'nav-item active' : 'nav-item'}">
-                <a th:href="@{/admin/recommendations}" class="nav-link" id="nav-recommendations">
-                    <i class="bi bi-stars"></i>
-                    <span>Gợi ý</span>
+            <li th:class="${activePage == 'neo4j-players' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/neo4j/players-by-class}" class="nav-link" id="nav-neo4j-players">
+                    <i class="bi bi-person-lines-fill"></i>
+                    <span>Tìm theo Class</span>
                 </a>
             </li>
 

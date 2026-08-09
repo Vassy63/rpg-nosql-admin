@@ -32,6 +32,8 @@ public class DashboardIntegrationTests {
     static void setProperties(DynamicPropertyRegistry registry) {
         registry.add("spring.data.mongodb.uri", mongoDBContainer::getReplicaSetUrl);
         registry.add("spring.data.mongodb.database", () -> "rpg_nosql_test");
+        registry.add("app.database.neo4j.enabled", () -> "false");
+        registry.add("spring.neo4j.uri", () -> "bolt://localhost:7687");
     }
 
     @Autowired
