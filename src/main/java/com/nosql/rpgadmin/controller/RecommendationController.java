@@ -29,11 +29,9 @@ public class RecommendationController {
         if (playerId != null && !playerId.isEmpty()) {
             model.addAttribute("friendRecommendations",
                     recommendationService.recommendFriends(playerId));
-            model.addAttribute("guildRecommendations",
-                    recommendationService.recommendGuilds(playerId));
         }
 
-        model.addAttribute("pageTitle", "Gợi ý Bạn bè / Guild");
+        model.addAttribute("pageTitle", "Gợi ý người chơi cùng Class");
         model.addAttribute("activePage", "recommendations");
         return "recommendations/index";
     }

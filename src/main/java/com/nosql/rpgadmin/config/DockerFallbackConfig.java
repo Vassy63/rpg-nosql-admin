@@ -23,11 +23,7 @@ public class DockerFallbackConfig {
         return new HotItemCacheServiceUnavailable();
     }
 
-    @Bean
-    @ConditionalOnMissingBean(LeaderboardService.class)
-    public LeaderboardService leaderboardService() {
-        return new LeaderboardServiceUnavailable();
-    }
+
 
     @Bean
     @ConditionalOnMissingBean(PlayerActivityLogService.class)
@@ -41,11 +37,7 @@ public class DockerFallbackConfig {
         return new SocialGraphServiceUnavailable();
     }
 
-    @Bean
-    @ConditionalOnMissingBean(RecommendationService.class)
-    public RecommendationService recommendationService() {
-        return new RecommendationServiceUnavailable();
-    }
+
 
     // Removed fallback beans for TaiKhoanService, NhanVatService, ClassNhanVatService, TuiDoService
     // because they are now fully implemented with MongoDB in the docker profile.

@@ -21,7 +21,7 @@ public class LeaderboardController {
 
     @GetMapping
     public String leaderboard(Model model,
-                              @RequestParam(defaultValue = "current") String season) {
+                              @RequestParam(defaultValue = "season_1") String season) {
         model.addAttribute("bossKillRanking", leaderboardService.getTopBossKill(season, 20));
         model.addAttribute("topUpRanking", leaderboardService.getTopTopUp(season, 20));
         model.addAttribute("dbAvailable", leaderboardService.isDatabaseAvailable());
@@ -29,5 +29,16 @@ public class LeaderboardController {
         model.addAttribute("pageTitle", "Bảng xếp hạng");
         model.addAttribute("activePage", "leaderboard");
         return "leaderboard/index";
+    }
+
+    @PostMapping("/reset")
+    public String resetSeason(@RequestParam(defaultValue = "season_1") String season, RedirectAttributes redirectAttributes) {
+        boolean success = leaderboardService.resetSeason(season);
+        if (success) {
+            redirectAttributes.addFlashAttribute("successMessage", "Đã reset bảng xếp hạng mùa giải: " + season);
+        } else {
+            redirectAttributes.addFlashAttribute("errorMessage", "Không thể reset bảng xếp hạng (có thể do lỗi kết nối Redis hoặc mùa giải rỗng)");
+        }
+        return "redirect:/admin/leaderboard?season=" + season;
     }
 }

@@ -22,6 +22,30 @@
         </nav>
         <h2 class="section-title mb-3"><i class="bi bi-trophy me-2"></i>Bảng xếp hạng (Redis)</h2>
 
+        <!-- Action bar -->
+        <div class="card mb-4" th:if="${dbAvailable}">
+            <div class="card-body">
+                <form method="get" th:action="@{/admin/leaderboard}" class="row g-3 align-items-center">
+                    <div class="col-auto">
+                        <label for="season" class="col-form-label">Season:</label>
+                    </div>
+                    <div class="col-auto">
+                        <input type="text" class="form-control" id="season" name="season" th:value="${season}" placeholder="VD: season_1">
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-arrow-clockwise me-1"></i> Làm mới</button>
+                    </div>
+                </form>
+                
+                <form method="post" th:action="@{/admin/leaderboard/reset}" class="mt-2">
+                    <input type="hidden" name="season" th:value="${season}">
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc muốn xóa dữ liệu bảng xếp hạng của season này?');">
+                        <i class="bi bi-trash me-1"></i> Reset bảng xếp hạng mùa <span th:text="${season}"></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
         <div th:if="${!dbAvailable}" class="text-center py-5" id="redis-not-connected">
             <i class="bi bi-lightning-charge display-3 text-warning"></i>
             <h5 class="text-warning mt-3">Chưa kết nối Redis</h5>
