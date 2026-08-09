@@ -51,8 +51,10 @@ class PlayerActivityLogIntegrationTests {
         registry.add("spring.cassandra.connection.init-query-timeout", () -> "10s");
         // Neo4j and MongoDB disabled for this test to avoid needing their containers
         registry.add("spring.data.mongodb.uri", () -> "mongodb://localhost:27017/dummy");
+        registry.add("spring.neo4j.uri", () -> "bolt://localhost:7687");
         registry.add("app.database.mongodb.enabled", () -> "false");
         registry.add("app.database.redis.enabled", () -> "false");
+        registry.add("app.database.neo4j.enabled", () -> "false");
     }
 
     @BeforeAll

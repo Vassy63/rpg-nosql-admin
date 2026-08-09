@@ -1,0 +1,22 @@
+[
+  {
+    "classId": "CLS001",
+    "className": "Warrior"
+  },
+  {
+    "classId": "CLS002",
+    "className": "Mage"
+  },
+  {
+    "classId": "CLS003",
+    "className": "Assassin"
+  },
+  {
+    "classId": "CLS004",
+    "className": "Archer"
+  },
+  {
+    "classId": "CLS005",
+    "className": "Paladin"
+  }
+]

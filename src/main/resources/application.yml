@@ -1,9 +1,5 @@
 # Trích xuất từ application-ui.yml
 spring:
-  autoconfigure:
-    exclude:
-      - org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration
-      # ...
 app:
   database:
     mongodb:

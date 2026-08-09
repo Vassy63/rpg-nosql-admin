@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tìm người chơi theo Class | RPG NoSQL Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/><link rel="stylesheet" th:href="@{/css/components.css}"/>
+</head>
+<body class="rpg-admin-body">
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+<div class="main-wrapper" id="mainWrapper">
+    <div th:replace="~{fragments/header :: header}"></div>
+    <main class="main-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/dashboard}"><i class="bi bi-house"></i></a></li>
+                <li class="breadcrumb-item active">Tìm người chơi theo Class</li>
+            </ol>
+        </nav>
+
+        <div class="mb-4">
+            <h2 class="h3 mb-2"><i class="bi bi-person-badge"></i> Tìm người chơi theo Class (Neo4j)</h2>
+            <p class="text-muted">Chức năng tìm các người chơi có nhân vật thuộc một Class cụ thể. Danh sách có thể hỗ trợ việc tìm người có vai trò phù hợp khi lập nhóm hoặc tuyển thành viên Guild.</p>
+        </div>
+
+        <!-- Cảnh báo nếu database không khả dụng -->
+        <div th:if="${!neo4jEnabled}" class="alert alert-warning" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> Neo4j không khả dụng. Tính năng này hiện bị vô hiệu hóa trong cấu hình hiện tại.
+        </div>
+
+        <div class="card mb-4 bg-dark border-secondary">
+            <div class="card-body">
+                <form th:action="@{/admin/neo4j/players-by-class}" method="get" class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label for="classId" class="form-label text-light">Chọn Class</label>
+                        <select id="classId" name="classId" class="form-select bg-dark text-light border-secondary">
+                            <option value="">-- Chọn một Class --</option>
+                            <option th:each="entry : ${classes}"
+                                    th:value="${entry.key}"
+                                    th:text="${entry.key} + ' - ' + ${entry.value}"
+                                    th:selected="${entry.key == selectedClassId}">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100" th:disabled="${!neo4jEnabled}">
+                            <i class="bi bi-search"></i> Tìm người chơi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Kết quả -->
+        <div th:if="${results != null}" class="card bg-dark border-secondary">
+            <div class="card-header border-secondary">
+                <h5 class="mb-0">Danh sách Người chơi</h5>
+            </div>
+            <div class="card-body p-0">
+                <div th:if="${results.empty}" class="p-4 text-center text-muted">
+                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                    Không tìm thấy người chơi thuộc Class này.
+                </div>
+
+                <div th:unless="${results.empty}" class="table-responsive">
+                    <table class="table table-dark table-hover mb-0">
+                        <thead>
+                        <tr>
+                            <th class="ps-4">MÃ TÀI KHOẢN</th>
+                            <th>MÃ NHÂN VẬT</th>
+                            <th>TÊN NHÂN VẬT</th>
+                            <th>MÃ CLASS</th>
+                            <th>TÊN CLASS</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="player : ${results}">
+                            <td class="ps-4 text-primary" th:text="${player.playerId}">TK001</td>
+                            <td th:text="${player.characterId}">NV001</td>
+                            <td class="text-light" th:text="${player.characterName}">Tên NV</td>
+                            <td th:text="${player.classId}">CLS001</td>
+                            <td><span class="badge bg-info text-dark" th:text="${player.className}">Warrior</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<div th:replace="~{fragments/modal-confirm :: modalConfirm}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -38,6 +38,8 @@ public class HotItemCacheIntegrationTests {
     static void setProperties(DynamicPropertyRegistry registry) {
         registry.add("spring.data.mongodb.uri", mongoDBContainer::getReplicaSetUrl);
         registry.add("spring.data.mongodb.database", () -> "rpg_nosql_test");
+        registry.add("app.database.neo4j.enabled", () -> "false");
+        registry.add("spring.neo4j.uri", () -> "bolt://localhost:7687");
         registry.add("spring.data.redis.host", redisContainer::getHost);
         registry.add("spring.data.redis.port", () -> redisContainer.getMappedPort(6379));
         registry.add("HOT_ITEMS_TTL_SECONDS", () -> "600");

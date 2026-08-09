@@ -64,26 +64,21 @@ services:
     networks:
       - rpg_network
 
-  # Neo4j Service - Chưa triển khai trong giai đoạn này
+  # Neo4j Service - Gợi ý/Quan hệ
   neo4j:
-    image: neo4j:5.10
+    image: neo4j:5-community
     ports:
-      - "7474:7474"
-      - "7687:7687"
+      - "7475:7474"
+      - "7688:7687"
     environment:
       NEO4J_AUTH: ${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-neo4jpassword}
-      NEO4J_PLUGINS: '["apoc"]'
-      NEO4J_dbms_security_procedures_unrestricted: "apoc.*"
     volumes:
       - neo4j_data:/data
       - neo4j_logs:/logs
       - neo4j_import:/var/lib/neo4j/import
-      - neo4j_plugins:/plugins
     restart: unless-stopped
     networks:
       - rpg_network
-    profiles:
-      - full
 
 volumes:
   mongodb_data:
@@ -92,7 +87,6 @@ volumes:
   neo4j_data:
   neo4j_logs:
   neo4j_import:
-  neo4j_plugins:
 
 networks:
   rpg_network:
