@@ -29,4 +29,14 @@ public class RecommendationRestController {
         List<RecommendationDto> recommendations = recommendationService.recommendFriends(playerId);
         return ResponseEntity.ok(recommendations);
     }
+
+    /**
+     * API: GET /api/recommendations/{playerId}/guilds
+     * Đề xuất guild phù hợp dựa trên quan hệ đồ thị Neo4j.
+     */
+    @GetMapping("/{playerId}/guilds")
+    public ResponseEntity<List<RecommendationDto>> getGuildRecommendations(@PathVariable String playerId) {
+        List<RecommendationDto> recommendations = recommendationService.recommendGuilds(playerId);
+        return ResponseEntity.ok(recommendations);
+    }
 }

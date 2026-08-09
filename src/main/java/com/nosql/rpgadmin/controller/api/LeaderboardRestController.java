@@ -20,6 +20,7 @@ import java.util.Map;
  * 3. Tra cứu thứ hạng chính xác của một người chơi (ZREVRANK)
  * 4. Tra cứu điểm số hiện tại của người chơi (ZSCORE)
  * 5. Thiết lập & Kiểm tra TTL thời gian hết hạn Key mùa giải (EXPIRE)
+ * 6. Reset mùa giải - xóa toàn bộ dữ liệu xếp hạng (DEL)
  */
 @RestController
 @RequestMapping("/api/v1/leaderboard")
@@ -166,6 +167,26 @@ public class LeaderboardRestController {
         response.put("type", type);
         response.put("season", season);
         response.put("remainingSeconds", remainingTtl);
+
+        return ResponseEntity.ok(response);
+    }
+
+    /**
+     * 6. API Reset mùa giải - xóa toàn bộ dữ liệu xếp hạng (DEL)
+     * DELETE /api/v1/leaderboard/reset?season=season_1
+     */
+    @DeleteMapping("/reset")
+    public ResponseEntity<Map<String, Object>> resetSeason(
+            @RequestParam(defaultValue = "season_1") String season) {
+
+        boolean success = leaderboardService.resetSeason(season);
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("success", success);
+        response.put("season", season);
+        response.put("message", success
+                ? "Reset mùa giải '" + season + "' thành công. Toàn bộ dữ liệu bảng xếp hạng đã bị xóa."
+                : "Không tìm thấy dữ liệu mùa giải '" + season + "' để xóa (key không tồn tại).");
 
         return ResponseEntity.ok(response);
     }

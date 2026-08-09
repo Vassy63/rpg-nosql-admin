@@ -28,4 +28,14 @@ public interface PlayerNodeRepository extends Neo4jRepository<PlayerNode, String
            "WHERE other.playerId <> me.playerId " +
            "RETURN other ORDER BY abs(other.level - me.level) ASC LIMIT $limit")
     List<PlayerNode> findRecommendationsIgnoringFriends(@Param("playerId") String playerId, @Param("limit") int limit);
+
+    /**
+     * Đếm số thành viên cùng Class trong một guild.
+     */
+    @Query("MATCH (me:Player {playerId: $playerId})-[:HAS_CLASS]->(c:Class) " +
+           "MATCH (other:Player)-[:HAS_CLASS]->(c) " +
+           "WHERE other.playerId <> me.playerId " +
+           "AND (other)-[:IN_GUILD]->(:Guild {guildId: $guildId}) " +
+           "RETURN count(other)")
+    int countSameClassMembersInGuild(@Param("playerId") String playerId, @Param("guildId") String guildId);
 }

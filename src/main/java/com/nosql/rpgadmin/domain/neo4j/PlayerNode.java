@@ -13,7 +13,7 @@ import java.util.Set;
 
 /**
  * Domain model cho Node Player trong Neo4j.
- * Relationships: FRIEND_WITH, HAS_CLASS
+ * Relationships: FRIEND_WITH, HAS_CLASS, IN_GUILD
  */
 @Data
 @Builder
@@ -34,4 +34,7 @@ public class PlayerNode {
     @Builder.Default
     @Relationship(type = "FRIEND_WITH", direction = Relationship.Direction.OUTGOING)
     private Set<PlayerNode> friends = new HashSet<>();
+
+    @Relationship(type = "IN_GUILD", direction = Relationship.Direction.OUTGOING)
+    private GuildNode guild;
 }

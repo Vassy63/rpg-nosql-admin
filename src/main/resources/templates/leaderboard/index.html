@@ -6,7 +6,69 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" th:href="@{/css/app.css}"/><link rel="stylesheet" th:href="@{/css/components.css}"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+    <link rel="stylesheet" th:href="@{/css/components.css}"/>
+    <style>
+        .op-card {
+            background: linear-gradient(135deg, rgba(30,41,59,0.9) 0%, rgba(15,23,42,0.95) 100%);
+            border: 1px solid var(--rpg-border);
+            border-radius: 0.75rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .op-card:hover { border-color: rgba(59,130,246,0.4); box-shadow: 0 0 0 1px rgba(59,130,246,0.15); }
+        .op-card .card-header {
+            background: rgba(0,0,0,0.25);
+            border-bottom: 1px solid var(--rpg-border);
+            border-radius: 0.75rem 0.75rem 0 0;
+            padding: 0.9rem 1.25rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .op-badge-zadd  { background: rgba(16,185,129,0.15); color:#10b981; border:1px solid rgba(16,185,129,0.3); }
+        .op-badge-zrevrank { background: rgba(59,130,246,0.15); color:#3b82f6; border:1px solid rgba(59,130,246,0.3); }
+        .op-badge-del   { background: rgba(239,68,68,0.15); color:#ef4444; border:1px solid rgba(239,68,68,0.3); }
+        .op-badge { display:inline-block; padding:0.2em 0.6em; border-radius:4px; font-size:0.75rem; font-weight:700; font-family:monospace; margin-right:0.4rem; }
+
+        .result-box {
+            background: rgba(0,0,0,0.35);
+            border: 1px solid var(--rpg-border);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            min-height: 60px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            color: var(--rpg-text-muted);
+        }
+        .result-box.success { border-color: rgba(16,185,129,0.5); color: #10b981; }
+        .result-box.error   { border-color: rgba(239,68,68,0.5);  color: #ef4444; }
+        .result-box.info    { border-color: rgba(59,130,246,0.5); color: #93c5fd; }
+
+        .rank-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--rpg-warning);
+            line-height: 1;
+        }
+        .score-display {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--rpg-success);
+        }
+
+        .leaderboard-table thead th { background: rgba(0,0,0,0.3); }
+        .rank-1 td:first-child { color:#f59e0b; font-weight:700; }
+        .rank-2 td:first-child { color:#94a3b8; font-weight:700; }
+        .rank-3 td:first-child { color:#cd7f32; font-weight:700; }
+        .medal-1::before { content:'🥇 '; }
+        .medal-2::before { content:'🥈 '; }
+        .medal-3::before { content:'🥉 '; }
+
+        .section-title { font-size:1.3rem; font-weight:700; color:var(--rpg-text); }
+        .mode-toggle .btn { font-size:0.8rem; padding:0.35rem 0.75rem; }
+        .spinner-inline { width:1rem; height:1rem; border-width:2px; }
+    </style>
 </head>
 <body class="rpg-admin-body">
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
@@ -14,48 +76,206 @@
     <div th:replace="~{fragments/header :: header}"></div>
     <main class="main-content">
         <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+        <!-- Breadcrumb -->
         <nav aria-label="breadcrumb" class="mb-3">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a th:href="@{/dashboard}"><i class="bi bi-house"></i></a></li>
                 <li class="breadcrumb-item active">Bảng xếp hạng</li>
             </ol>
         </nav>
-        <h2 class="section-title mb-3"><i class="bi bi-trophy me-2"></i>Bảng xếp hạng (Redis)</h2>
 
+        <h2 class="section-title mb-1"><i class="bi bi-trophy me-2 text-warning"></i>Bảng xếp hạng (Redis Sorted Set)</h2>
+        <p class="text-muted mb-4" style="font-size:0.875rem;">
+            Cấu trúc dữ liệu <code>ZSET</code> — Hỗ trợ <code>ZADD</code>, <code>ZREVRANK</code>, <code>DEL</code>
+        </p>
+
+        <!-- ======== Redis KHÔNG kết nối ======== -->
         <div th:if="${!dbAvailable}" class="text-center py-5" id="redis-not-connected">
             <i class="bi bi-lightning-charge display-3 text-warning"></i>
             <h5 class="text-warning mt-3">Chưa kết nối Redis</h5>
-            <p class="text-muted">Bảng xếp hạng được lưu trên Redis. Chưa có dữ liệu bảng xếp hạng.</p>
-            <p class="text-muted small">Không tạo người chơi giả. Không tạo điểm giả.</p>
+            <p class="text-muted">Bảng xếp hạng được lưu trên Redis. Vui lòng khởi động Redis để sử dụng chức năng này.</p>
         </div>
 
-        <div th:if="${dbAvailable}">
+        <!-- ======== Redis đã kết nối ======== -->
+        <div th:if="${dbAvailable}" id="leaderboard-content">
+
+            <!-- ===== ROW 1: 3 Panel thao tác ===== -->
+            <div class="row g-3 mb-4">
+
+                <!-- Panel 1: ZADD - Cập nhật điểm -->
+                <div class="col-12 col-lg-4">
+                    <div class="op-card h-100">
+                        <div class="card-header">
+                            <span class="op-badge op-badge-zadd">ZADD</span>
+                            Cập nhật điểm số
+                        </div>
+                        <div class="card-body">
+                            <form id="form-zadd" autocomplete="off">
+                                <div class="mb-2">
+                                    <label class="form-label small text-muted mb-1">Loại bảng xếp hạng</label>
+                                    <select class="form-select form-select-sm" id="zadd-type">
+                                        <option value="boss">Boss Kill</option>
+                                        <option value="recharge">Top Nạp (Recharge)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small text-muted mb-1">Mùa giải</label>
+                                    <input type="text" class="form-control form-control-sm" id="zadd-season"
+                                           placeholder="season_1" value="season_1"/>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small text-muted mb-1">Player ID</label>
+                                    <input type="text" class="form-control form-control-sm" id="zadd-player"
+                                           placeholder="player_001"/>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small text-muted mb-1">Điểm số</label>
+                                    <input type="number" class="form-control form-control-sm" id="zadd-score"
+                                           placeholder="1500" step="0.01"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small text-muted mb-1">Chế độ</label>
+                                    <div class="mode-toggle btn-group w-100" role="group">
+                                        <input type="radio" class="btn-check" name="zadd-mode" id="mode-set" value="set" checked/>
+                                        <label class="btn btn-outline-success btn-sm" for="mode-set">
+                                            <i class="bi bi-pencil-square me-1"></i>Ghi đè (ZADD)
+                                        </label>
+                                        <input type="radio" class="btn-check" name="zadd-mode" id="mode-inc" value="inc"/>
+                                        <label class="btn btn-outline-info btn-sm" for="mode-inc">
+                                            <i class="bi bi-plus-circle me-1"></i>Cộng thêm (ZINCRBY)
+                                        </label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100 btn-sm" id="btn-zadd">
+                                    <span class="spinner-border spinner-inline me-1 d-none" id="spin-zadd"></span>
+                                    <i class="bi bi-send me-1"></i>Thực thi ZADD
+                                </button>
+                            </form>
+                            <div id="result-zadd" class="result-box mt-3 d-none"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: ZREVRANK - Tra cứu thứ hạng -->
+                <div class="col-12 col-lg-4">
+                    <div class="op-card h-100">
+                        <div class="card-header">
+                            <span class="op-badge op-badge-zrevrank">ZREVRANK</span>
+                            Tra cứu thứ hạng
+                        </div>
+                        <div class="card-body">
+                            <form id="form-rank" autocomplete="off">
+                                <div class="mb-2">
+                                    <label class="form-label small text-muted mb-1">Loại bảng xếp hạng</label>
+                                    <select class="form-select form-select-sm" id="rank-type">
+                                        <option value="boss">Boss Kill</option>
+                                        <option value="recharge">Top Nạp (Recharge)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small text-muted mb-1">Mùa giải</label>
+                                    <input type="text" class="form-control form-control-sm" id="rank-season"
+                                           placeholder="season_1" value="season_1"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small text-muted mb-1">Player ID cần tra cứu</label>
+                                    <input type="text" class="form-control form-control-sm" id="rank-player"
+                                           placeholder="player_001"/>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 btn-sm" id="btn-rank">
+                                    <span class="spinner-border spinner-inline me-1 d-none" id="spin-rank"></span>
+                                    <i class="bi bi-search me-1"></i>Tra cứu ZREVRANK
+                                </button>
+                            </form>
+                            <!-- Kết quả tra cứu -->
+                            <div id="rank-result-panel" class="mt-3 d-none">
+                                <div class="text-center p-3" style="background:rgba(0,0,0,0.25);border-radius:0.5rem;border:1px solid var(--rpg-border);">
+                                    <div class="text-muted small mb-1">Thứ hạng (ZREVRANK)</div>
+                                    <div class="rank-display" id="rank-value">—</div>
+                                    <div class="text-muted small mt-2 mb-1">Điểm số (ZSCORE)</div>
+                                    <div class="score-display" id="rank-score">—</div>
+                                    <div class="text-muted small mt-2" id="rank-player-label">—</div>
+                                </div>
+                            </div>
+                            <div id="result-rank" class="result-box mt-2 d-none"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: DEL - Reset mùa giải -->
+                <div class="col-12 col-lg-4">
+                    <div class="op-card h-100" style="border-color:rgba(239,68,68,0.3);">
+                        <div class="card-header" style="border-bottom-color:rgba(239,68,68,0.25);">
+                            <span class="op-badge op-badge-del">DEL</span>
+                            Reset mùa giải
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-warning d-flex align-items-start gap-2 py-2 px-3 mb-3" style="font-size:0.8rem;">
+                                <i class="bi bi-exclamation-triangle-fill mt-1 flex-shrink-0"></i>
+                                <span>Lệnh <strong>DEL</strong> sẽ xóa <strong>toàn bộ</strong> dữ liệu bảng xếp hạng (Boss Kill + Top Nạp) của mùa giải đã chọn. Không thể hoàn tác!</span>
+                            </div>
+                            <form id="form-reset" autocomplete="off">
+                                <div class="mb-3">
+                                    <label class="form-label small text-muted mb-1">Mùa giải cần reset</label>
+                                    <input type="text" class="form-control form-control-sm" id="reset-season"
+                                           placeholder="season_1" value="season_1"/>
+                                    <div class="form-text text-muted" style="font-size:0.75rem;">
+                                        Sẽ xóa key: <code>leaderboard:boss:{season}</code> và <code>leaderboard:recharge:{season}</code>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-danger w-100 btn-sm" id="btn-reset">
+                                    <span class="spinner-border spinner-inline me-1 d-none" id="spin-reset"></span>
+                                    <i class="bi bi-trash3 me-1"></i>Thực thi DEL (Reset mùa)
+                                </button>
+                            </form>
+                            <div id="result-reset" class="result-box mt-3 d-none"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- end row 1 -->
+
+            <!-- ===== ROW 2: Bảng xếp hạng ===== -->
             <div class="row g-3">
                 <!-- Boss Kill Ranking -->
                 <div class="col-12 col-lg-6">
                     <div class="card" id="boss-kill-ranking">
-                        <div class="card-header">
-                            <i class="bi bi-sword me-2"></i>Bảng xếp hạng tiêu diệt boss
-                            <span class="badge bg-primary ms-2" th:text="'Season: ' + ${season}">Season</span>
+                        <div class="card-header d-flex align-items-center justify-content-between">
+                            <span><i class="bi bi-sword me-2 text-danger"></i>Boss Kill Ranking</span>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-primary" th:text="'Season: ' + ${season}">Season</span>
+                                <button class="btn btn-outline-secondary btn-sm py-0" id="btn-refresh-boss"
+                                        onclick="refreshLeaderboard('boss')">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                </button>
+                            </div>
                         </div>
                         <div class="card-body p-0">
                             <div th:if="${bossKillRanking == null or bossKillRanking.isEmpty()}"
                                  class="text-center py-4" id="empty-boss-ranking">
                                 <i class="bi bi-trophy text-muted display-4"></i>
-                                <p class="text-muted mt-2">Chưa có dữ liệu bảng xếp hạng</p>
+                                <p class="text-muted mt-2 mb-0">Chưa có dữ liệu bảng xếp hạng</p>
+                                <p class="text-muted small">Hãy thêm điểm qua panel ZADD bên trên</p>
                             </div>
-                            <div th:if="${bossKillRanking != null and !bossKillRanking.isEmpty()}"
-                                 class="table-responsive">
-                                <table class="table table-hover table-rpg mb-0">
+                            <div id="boss-table-wrapper"
+                                 th:class="${bossKillRanking != null and !bossKillRanking.isEmpty()} ? 'table-responsive' : 'table-responsive d-none'">
+                                <table class="table table-hover table-rpg mb-0 leaderboard-table" id="boss-table">
                                     <thead>
-                                    <tr><th>#</th><th>ID Người chơi</th><th>Tên</th><th>Điểm</th></tr>
+                                    <tr><th>#</th><th>Player ID</th><th>Tên</th><th>Điểm</th></tr>
                                     </thead>
-                                    <tbody>
-                                    <tr th:each="entry, stat : ${bossKillRanking}">
-                                        <td th:text="${stat.index + 1}">1</td>
+                                    <tbody id="boss-tbody">
+                                    <tr th:each="entry, stat : ${bossKillRanking}"
+                                        th:class="${stat.index == 0} ? 'rank-1' : (${stat.index == 1} ? 'rank-2' : (${stat.index == 2} ? 'rank-3' : ''))">
+                                        <td>
+                                            <span th:if="${stat.index == 0}" class="medal-1" th:text="${stat.index + 1}"></span>
+                                            <span th:if="${stat.index == 1}" class="medal-2" th:text="${stat.index + 1}"></span>
+                                            <span th:if="${stat.index == 2}" class="medal-3" th:text="${stat.index + 1}"></span>
+                                            <span th:if="${stat.index > 2}" th:text="${stat.index + 1}"></span>
+                                        </td>
                                         <td><code th:text="${entry.playerId}">-</code></td>
                                         <td th:text="${entry.playerName}">-</td>
-                                        <td th:text="${entry.score}">0</td>
+                                        <td><strong th:text="${entry.score}">0</strong></td>
                                     </tr>
                                     </tbody>
                                 </table>
@@ -67,28 +287,41 @@
                 <!-- Top Up Ranking -->
                 <div class="col-12 col-lg-6">
                     <div class="card" id="topup-ranking">
-                        <div class="card-header">
-                            <i class="bi bi-coin me-2"></i>Bảng xếp hạng tổng giá trị nạp
-                            <span class="badge bg-warning ms-2" th:text="'Season: ' + ${season}">Season</span>
+                        <div class="card-header d-flex align-items-center justify-content-between">
+                            <span><i class="bi bi-coin me-2 text-warning"></i>Top Nạp Ranking</span>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-warning" th:text="'Season: ' + ${season}">Season</span>
+                                <button class="btn btn-outline-secondary btn-sm py-0" id="btn-refresh-recharge"
+                                        onclick="refreshLeaderboard('recharge')">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                </button>
+                            </div>
                         </div>
                         <div class="card-body p-0">
                             <div th:if="${topUpRanking == null or topUpRanking.isEmpty()}"
                                  class="text-center py-4" id="empty-topup-ranking">
                                 <i class="bi bi-coin text-muted display-4"></i>
-                                <p class="text-muted mt-2">Chưa có dữ liệu bảng xếp hạng</p>
+                                <p class="text-muted mt-2 mb-0">Chưa có dữ liệu bảng xếp hạng</p>
+                                <p class="text-muted small">Hãy thêm điểm qua panel ZADD bên trên</p>
                             </div>
-                            <div th:if="${topUpRanking != null and !topUpRanking.isEmpty()}"
-                                 class="table-responsive">
-                                <table class="table table-hover table-rpg mb-0">
+                            <div id="recharge-table-wrapper"
+                                 th:class="${topUpRanking != null and !topUpRanking.isEmpty()} ? 'table-responsive' : 'table-responsive d-none'">
+                                <table class="table table-hover table-rpg mb-0 leaderboard-table" id="recharge-table">
                                     <thead>
-                                    <tr><th>#</th><th>ID Người chơi</th><th>Tên</th><th>Điểm</th></tr>
+                                    <tr><th>#</th><th>Player ID</th><th>Tên</th><th>Điểm</th></tr>
                                     </thead>
-                                    <tbody>
-                                    <tr th:each="entry, stat : ${topUpRanking}">
-                                        <td th:text="${stat.index + 1}">1</td>
+                                    <tbody id="recharge-tbody">
+                                    <tr th:each="entry, stat : ${topUpRanking}"
+                                        th:class="${stat.index == 0} ? 'rank-1' : (${stat.index == 1} ? 'rank-2' : (${stat.index == 2} ? 'rank-3' : ''))">
+                                        <td>
+                                            <span th:if="${stat.index == 0}" class="medal-1" th:text="${stat.index + 1}"></span>
+                                            <span th:if="${stat.index == 1}" class="medal-2" th:text="${stat.index + 1}"></span>
+                                            <span th:if="${stat.index == 2}" class="medal-3" th:text="${stat.index + 1}"></span>
+                                            <span th:if="${stat.index > 2}" th:text="${stat.index + 1}"></span>
+                                        </td>
                                         <td><code th:text="${entry.playerId}">-</code></td>
                                         <td th:text="${entry.playerName}">-</td>
-                                        <td th:text="${entry.score}">0</td>
+                                        <td><strong th:text="${entry.score}">0</strong></td>
                                     </tr>
                                     </tbody>
                                 </table>
@@ -96,12 +329,276 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </div><!-- end row 2 -->
+
+        </div><!-- end dbAvailable -->
 
     </main>
 </div>
+
+<!-- Modal xác nhận Reset -->
+<div class="modal fade" id="confirmResetModal" tabindex="-1" aria-labelledby="confirmResetLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="background:var(--rpg-panel-bg);border:1px solid var(--rpg-border);">
+            <div class="modal-header border-bottom" style="border-color:var(--rpg-border)!important;">
+                <h5 class="modal-title text-danger" id="confirmResetLabel">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Xác nhận Reset mùa giải
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-1">Bạn sắp thực thi lệnh <code>DEL</code> để xóa toàn bộ bảng xếp hạng của:</p>
+                <p class="fw-bold text-danger" id="confirm-season-text"></p>
+                <p class="text-muted small mb-0">Hành động này <strong>không thể hoàn tác</strong>.</p>
+            </div>
+            <div class="modal-footer border-top" style="border-color:var(--rpg-border)!important;">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Hủy bỏ</button>
+                <button type="button" class="btn btn-danger btn-sm" id="confirm-reset-ok">
+                    <i class="bi bi-trash3 me-1"></i>Xác nhận DEL
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script th:src="@{/js/app.js}"></script>
+<script>
+// ============================================================
+//  Helper utilities
+// ============================================================
+function setLoading(spinId, btnId, loading) {
+    const spin = document.getElementById(spinId);
+    const btn  = document.getElementById(btnId);
+    if (!spin || !btn) return;
+    if (loading) { spin.classList.remove('d-none'); btn.disabled = true; }
+    else         { spin.classList.add('d-none');    btn.disabled = false; }
+}
+
+function showResult(boxId, text, type) {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    box.className = 'result-box mt-3 ' + (type || '');
+    box.textContent = text;
+}
+
+function getCurrentSeason() {
+    return document.getElementById('zadd-season')?.value?.trim() || 'season_1';
+}
+
+// ============================================================
+//  ZADD — Cập nhật / Cộng dồn điểm số
+// ============================================================
+document.getElementById('form-zadd')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const type     = document.getElementById('zadd-type').value;
+    const season   = document.getElementById('zadd-season').value.trim();
+    const playerId = document.getElementById('zadd-player').value.trim();
+    const score    = parseFloat(document.getElementById('zadd-score').value);
+    const mode     = document.querySelector('input[name="zadd-mode"]:checked').value;
+
+    if (!season || !playerId || isNaN(score)) {
+        showResult('result-zadd', '⚠ Vui lòng điền đầy đủ Season, Player ID và Điểm số.', 'error');
+        document.getElementById('result-zadd').classList.remove('d-none');
+        return;
+    }
+
+    setLoading('spin-zadd', 'btn-zadd', true);
+    document.getElementById('result-zadd').classList.add('d-none');
+
+    try {
+        const res = await fetch('/api/v1/leaderboard/score', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type, season, playerId, score, increment: mode === 'inc' })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+            const cmd   = mode === 'inc' ? 'ZINCRBY' : 'ZADD';
+            const text  = `✅ ${cmd} thành công!\n\n`
+                + `Player : ${data.playerId}\n`
+                + `Season : ${data.season}\n`
+                + `Điểm   : ${data.currentScore}\n`
+                + `Hạng   : ${data.currentRank != null ? '#' + data.currentRank : 'Chưa xếp hạng'}`;
+            showResult('result-zadd', text, 'success');
+            // Tự động làm mới bảng
+            await refreshLeaderboard(type);
+        } else {
+            showResult('result-zadd', '❌ Lỗi: ' + (data.message || JSON.stringify(data)), 'error');
+        }
+    } catch (err) {
+        showResult('result-zadd', '❌ Lỗi kết nối: ' + err.message, 'error');
+    } finally {
+        document.getElementById('result-zadd').classList.remove('d-none');
+        setLoading('spin-zadd', 'btn-zadd', false);
+    }
+});
+
+// ============================================================
+//  ZREVRANK — Tra cứu thứ hạng người chơi
+// ============================================================
+document.getElementById('form-rank')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const type     = document.getElementById('rank-type').value;
+    const season   = document.getElementById('rank-season').value.trim();
+    const playerId = document.getElementById('rank-player').value.trim();
+
+    if (!season || !playerId) {
+        showResult('result-rank', '⚠ Vui lòng điền đầy đủ Season và Player ID.', 'error');
+        document.getElementById('result-rank').classList.remove('d-none');
+        return;
+    }
+
+    setLoading('spin-rank', 'btn-rank', true);
+    document.getElementById('rank-result-panel').classList.add('d-none');
+    document.getElementById('result-rank').classList.add('d-none');
+
+    try {
+        const res  = await fetch(`/api/v1/leaderboard/rank?type=${encodeURIComponent(type)}&season=${encodeURIComponent(season)}&playerId=${encodeURIComponent(playerId)}`);
+        const data = await res.json();
+
+        const panel      = document.getElementById('rank-result-panel');
+        const rankVal    = document.getElementById('rank-value');
+        const scoreVal   = document.getElementById('rank-score');
+        const playerLbl  = document.getElementById('rank-player-label');
+
+        if (data.existsInLeaderboard) {
+            rankVal.textContent  = '#' + data.rank;
+            scoreVal.textContent = data.score;
+            playerLbl.textContent = `Player: ${data.playerId} | Season: ${data.season}`;
+            panel.classList.remove('d-none');
+        } else {
+            rankVal.textContent  = 'N/A';
+            scoreVal.textContent = '—';
+            playerLbl.textContent = `${data.playerId} chưa có trong bảng xếp hạng`;
+            panel.classList.remove('d-none');
+            showResult('result-rank', `ℹ Player "${playerId}" chưa có trong ZSET của mùa ${season}.`, 'info');
+            document.getElementById('result-rank').classList.remove('d-none');
+        }
+    } catch (err) {
+        showResult('result-rank', '❌ Lỗi kết nối: ' + err.message, 'error');
+        document.getElementById('result-rank').classList.remove('d-none');
+    } finally {
+        setLoading('spin-rank', 'btn-rank', false);
+    }
+});
+
+// ============================================================
+//  DEL — Reset mùa giải (với modal xác nhận)
+// ============================================================
+let pendingResetSeason = null;
+const confirmResetModal = new bootstrap.Modal(document.getElementById('confirmResetModal'));
+
+document.getElementById('form-reset')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const season = document.getElementById('reset-season').value.trim();
+    if (!season) {
+        showResult('result-reset', '⚠ Vui lòng nhập tên mùa giải cần reset.', 'error');
+        document.getElementById('result-reset').classList.remove('d-none');
+        return;
+    }
+    pendingResetSeason = season;
+    document.getElementById('confirm-season-text').textContent =
+        'Season: "' + season + '"  →  leaderboard:boss:' + season + '  +  leaderboard:recharge:' + season;
+    confirmResetModal.show();
+});
+
+document.getElementById('confirm-reset-ok')?.addEventListener('click', async function() {
+    confirmResetModal.hide();
+    if (!pendingResetSeason) return;
+
+    const season = pendingResetSeason;
+    pendingResetSeason = null;
+
+    setLoading('spin-reset', 'btn-reset', true);
+    document.getElementById('result-reset').classList.add('d-none');
+
+    try {
+        const res  = await fetch(`/api/v1/leaderboard/reset?season=${encodeURIComponent(season)}`, {
+            method: 'DELETE'
+        });
+        const data = await res.json();
+
+        const type = data.success ? 'success' : 'info';
+        showResult('result-reset', (data.success ? '✅ ' : 'ℹ ') + data.message, type);
+        document.getElementById('result-reset').classList.remove('d-none');
+
+        if (data.success) {
+            // Làm mới cả 2 bảng
+            await refreshLeaderboard('boss', season);
+            await refreshLeaderboard('recharge', season);
+        }
+    } catch (err) {
+        showResult('result-reset', '❌ Lỗi kết nối: ' + err.message, 'error');
+        document.getElementById('result-reset').classList.remove('d-none');
+    } finally {
+        setLoading('spin-reset', 'btn-reset', false);
+    }
+});
+
+// ============================================================
+//  Làm mới bảng xếp hạng (AJAX - không reload trang)
+// ============================================================
+async function refreshLeaderboard(type, seasonOverride) {
+    const season = seasonOverride || getCurrentSeason();
+    const top    = 20;
+
+    const refreshBtn = document.getElementById('btn-refresh-' + type);
+    if (refreshBtn) { refreshBtn.disabled = true; refreshBtn.querySelector('i').classList.add('spin-icon'); }
+
+    try {
+        const res  = await fetch(`/api/v1/leaderboard/top?type=${encodeURIComponent(type)}&season=${encodeURIComponent(season)}&top=${top}`);
+        const data = await res.json();
+
+        const entries  = data.data || [];
+        const tbodyId  = type === 'boss' ? 'boss-tbody' : 'recharge-tbody';
+        const wrapperId = type === 'boss' ? 'boss-table-wrapper' : 'recharge-table-wrapper';
+        const emptyId   = type === 'boss' ? 'empty-boss-ranking' : 'empty-topup-ranking';
+
+        const tbody   = document.getElementById(tbodyId);
+        const wrapper = document.getElementById(wrapperId);
+        const emptyEl = document.getElementById(emptyId);
+
+        if (!tbody) return;
+
+        if (entries.length === 0) {
+            wrapper?.classList.add('d-none');
+            emptyEl?.classList.remove('d-none');
+            return;
+        }
+
+        emptyEl?.classList.add('d-none');
+        wrapper?.classList.remove('d-none');
+
+        const medals = ['🥇 ', '🥈 ', '🥉 '];
+        const rankClasses = ['rank-1', 'rank-2', 'rank-3'];
+
+        tbody.innerHTML = entries.map((e, i) => `
+            <tr class="${rankClasses[i] || ''}">
+                <td>${(medals[i] || '') + (i + 1)}</td>
+                <td><code>${escHtml(e.playerId)}</code></td>
+                <td>${escHtml(e.playerName || 'Player ' + e.playerId)}</td>
+                <td><strong>${e.score}</strong></td>
+            </tr>
+        `).join('');
+
+    } catch (err) {
+        console.warn('Refresh leaderboard error:', err);
+    } finally {
+        if (refreshBtn) { refreshBtn.disabled = false; refreshBtn.querySelector('i').classList.remove('spin-icon'); }
+    }
+}
+
+function escHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+</script>
+<style>
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+.spin-icon { animation: spin 0.7s linear infinite; display:inline-block; }
+</style>
 </body>
 </html>
