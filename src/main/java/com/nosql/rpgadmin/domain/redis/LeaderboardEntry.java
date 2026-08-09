@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 
 /**
  * Đại diện cho một entry trong bảng xếp hạng Redis.
- * Key pattern: leaderboard:boss_kill:{season} hoặc leaderboard:topup:{season}
+ * Key pattern: leaderboard:boss:{season} hoặc leaderboard:recharge:{season}
  */
 @Data
 @Builder
@@ -20,5 +20,5 @@ public class LeaderboardEntry {
     private Double score;
     private Long rank;
     private String season;
-    private String leaderboardType; // boss_kill | topup
+    private String leaderboardType; // boss | recharge
 }

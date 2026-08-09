@@ -105,6 +105,13 @@
                 </a>
             </li>
 
+            <li th:class="${activePage == 'recommendation' ? 'nav-item active' : 'nav-item'}">
+                <a th:href="@{/admin/recommendations}" class="nav-link" id="nav-recommendation">
+                    <i class="bi bi-people"></i>
+                    <span>Gợi ý cùng Class</span>
+                </a>
+            </li>
+
             <li class="nav-section-label">Hệ thống</li>
 
             <li th:class="${activePage == 'system-status' ? 'nav-item active' : 'nav-item'}">

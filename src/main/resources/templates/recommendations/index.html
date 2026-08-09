@@ -17,10 +17,10 @@
         <nav aria-label="breadcrumb" class="mb-3">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a th:href="@{/dashboard}"><i class="bi bi-house"></i></a></li>
-                <li class="breadcrumb-item active">Gợi ý kết bạn/Guild</li>
+                <li class="breadcrumb-item active">Gợi ý người chơi cùng Class</li>
             </ol>
         </nav>
-        <h2 class="section-title mb-3"><i class="bi bi-stars me-2"></i>Hệ thống Gợi ý (Neo4j)</h2>
+        <h2 class="section-title mb-3"><i class="bi bi-stars me-2"></i>Gợi ý người chơi cùng Class (Neo4j)</h2>
 
         <div th:if="${!dbAvailable}" class="text-center py-5" id="neo4j-not-connected">
             <i class="bi bi-diagram-3 display-3 text-warning"></i>
@@ -47,94 +47,37 @@
             </div>
 
             <div th:if="${selectedPlayerId != null and !selectedPlayerId.isEmpty()}">
-                <ul class="nav nav-tabs mb-3 custom-tabs" id="recommendation-tabs" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="friends-tab" data-bs-toggle="tab" data-bs-target="#friends"
-                                type="button" role="tab" aria-controls="friends" aria-selected="true">
-                            <i class="bi bi-person-plus-fill me-1"></i> Gợi ý Bạn bè
-                        </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="guilds-tab" data-bs-toggle="tab" data-bs-target="#guilds"
-                                type="button" role="tab" aria-controls="guilds" aria-selected="false">
-                            <i class="bi bi-shield-plus me-1"></i> Gợi ý Guild
-                        </button>
-                    </li>
-                </ul>
-                <div class="tab-content" id="recommendation-tab-content">
-                    <!-- Friends Tab -->
-                    <div class="tab-pane fade show active" id="friends" role="tabpanel" aria-labelledby="friends-tab">
-                        <div class="card">
-                            <div class="card-body p-0">
-                                <div th:if="${friendRecommendations == null or friendRecommendations.isEmpty()}" class="text-center py-5">
-                                    <i class="bi bi-person-x display-4 text-muted"></i>
-                                    <p class="mt-3 text-muted">Không có gợi ý bạn bè nào.</p>
-                                </div>
-                                <div th:if="${friendRecommendations != null and !friendRecommendations.isEmpty()}" class="table-responsive">
-                                    <table class="table table-hover table-rpg mb-0">
-                                        <thead>
-                                        <tr>
-                                            <th>Người chơi</th><th>ID</th><th>Lý do gợi ý</th><th>Độ phù hợp (Điểm)</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        <tr th:each="rec : ${friendRecommendations}">
-                                            <td th:text="${rec.targetName}">Name</td>
-                                            <td><code th:text="${rec.targetId}">-</code></td>
-                                            <td th:text="${rec.reason}">Lý do</td>
-                                            <td>
-                                                <div class="d-flex align-items-center">
-                                                    <div class="progress flex-grow-1 me-2 bg-dark" style="height: 8px;">
-                                                        <div class="progress-bar bg-info" role="progressbar"
-                                                             th:style="'width: ' + ${rec.score * 10} + '%'"
-                                                             aria-valuenow="${rec.score}" aria-valuemin="0" aria-valuemax="10"></div>
-                                                    </div>
-                                                    <span class="small" th:text="${rec.score}">0</span>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
+                <div class="card">
+                    <div class="card-body p-0">
+                        <div th:if="${friendRecommendations == null or friendRecommendations.isEmpty()}" class="text-center py-5">
+                            <i class="bi bi-person-x display-4 text-muted"></i>
+                            <p class="mt-3 text-muted">Không có gợi ý nào cho người chơi này.</p>
                         </div>
-                    </div>
-
-                    <!-- Guilds Tab -->
-                    <div class="tab-pane fade" id="guilds" role="tabpanel" aria-labelledby="guilds-tab">
-                        <div class="card">
-                            <div class="card-body p-0">
-                                <div th:if="${guildRecommendations == null or guildRecommendations.isEmpty()}" class="text-center py-5">
-                                    <i class="bi bi-shield-x display-4 text-muted"></i>
-                                    <p class="mt-3 text-muted">Không có gợi ý guild nào.</p>
-                                </div>
-                                <div th:if="${guildRecommendations != null and !guildRecommendations.isEmpty()}" class="table-responsive">
-                                    <table class="table table-hover table-rpg mb-0">
-                                        <thead>
-                                        <tr>
-                                            <th>Guild</th><th>ID</th><th>Lý do gợi ý</th><th>Độ phù hợp (Điểm)</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        <tr th:each="rec : ${guildRecommendations}">
-                                            <td th:text="${rec.targetName}">Name</td>
-                                            <td><code th:text="${rec.targetId}">-</code></td>
-                                            <td th:text="${rec.reason}">Lý do</td>
-                                            <td>
-                                                <div class="d-flex align-items-center">
-                                                    <div class="progress flex-grow-1 me-2 bg-dark" style="height: 8px;">
-                                                        <div class="progress-bar bg-warning" role="progressbar"
-                                                             th:style="'width: ' + ${rec.score * 10} + '%'"
-                                                             aria-valuenow="${rec.score}" aria-valuemin="0" aria-valuemax="10"></div>
-                                                    </div>
-                                                    <span class="small" th:text="${rec.score}">0</span>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
+                        <div th:if="${friendRecommendations != null and !friendRecommendations.isEmpty()}" class="table-responsive">
+                            <table class="table table-hover table-rpg mb-0">
+                                <thead>
+                                <tr>
+                                    <th>Người chơi</th><th>ID</th><th>Lý do gợi ý</th><th>Độ phù hợp (Số class chung)</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="rec : ${friendRecommendations}">
+                                    <td th:text="${rec.ten}">Name</td>
+                                    <td><code th:text="${rec.ma}">-</code></td>
+                                    <td th:text="${rec.lyDoGoiY}">Lý do</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="progress flex-grow-1 me-2 bg-dark" style="height: 8px;">
+                                                <div class="progress-bar bg-info" role="progressbar"
+                                                     th:style="'width: ' + ${rec.diemPhuHop * 20} + '%'"
+                                                     aria-valuenow="${rec.diemPhuHop}" aria-valuemin="0" aria-valuemax="5"></div>
+                                            </div>
+                                            <span class="small" th:text="${#numbers.formatDecimal(rec.diemPhuHop, 1, 0)}">0</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>

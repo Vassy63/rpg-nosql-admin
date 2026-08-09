@@ -44,4 +44,39 @@ public class LeaderboardServiceUnavailable implements LeaderboardService {
     public boolean isDatabaseAvailable() {
         return false;
     }
+
+    @Override
+    public void updatePlayerScore(String type, String season, String playerId, double scoreDelta) {
+        // Not implemented in UI profile
+    }
+
+    @Override
+    public void setPlayerScore(String type, String season, String playerId, double score) {
+        // Not implemented in UI profile
+    }
+
+    @Override
+    public Double getPlayerScore(String type, String season, String playerId) {
+        return null;
+    }
+
+    @Override
+    public Long getPlayerRank(String type, String season, String playerId) {
+        return null;
+    }
+
+    @Override
+    public List<LeaderboardEntry> getTopPlayers(String type, String season, int top) {
+        return Collections.emptyList();
+    }
+
+    @Override
+    public boolean setSeasonTTL(String type, String season, long timeoutInDays) {
+        return false;
+    }
+
+    @Override
+    public Long getSeasonTTL(String type, String season) {
+        return null;
+    }
 }

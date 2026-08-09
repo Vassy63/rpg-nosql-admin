@@ -21,4 +21,14 @@ public interface Neo4jPlayerRepository extends Neo4jRepository<PlayerNode, Strin
            "cl.className AS className " +
            "ORDER BY p.playerId, c.characterId")
     List<PlayerByClassDto> findPlayersByClassId(@Param("classId") String classId);
+
+    @Query("MATCH (me:Player {playerId: $playerId})-[:OWNS]->(:Character)-[:HAS_CLASS]->(cl:Class) " +
+           "MATCH (other:Player)-[:OWNS]->(otherChar:Character)-[:HAS_CLASS]->(cl) " +
+           "WHERE other.playerId <> me.playerId " +
+           "WITH other, collect(DISTINCT cl.className) AS sharedClasses, head(collect(DISTINCT otherChar.name)) AS characterName " +
+           "RETURN other.playerId AS playerId, characterName AS characterName, " +
+           "sharedClasses AS sharedClasses, size(sharedClasses) AS sharedClassCount " +
+           "ORDER BY sharedClassCount DESC, playerId " +
+           "LIMIT $limit")
+    List<com.nosql.rpgadmin.dto.neo4j.SameClassRecommendationRow> findSameClassRecommendations(@Param("playerId") String playerId, @Param("limit") int limit);
 }
